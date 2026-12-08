@@ -1,0 +1,7 @@
+# Decisões de implementação
+- 2026-12-08 · Clone fiel do app.arcads.ai/agent/try, tudo em pt-BR e com atores brasileiros. Estrutura e design (tema escuro, sidebar de ferramentas, hero com "analisar meu site", seções serifadas itálicas de templates, cards 9:16) replicados; copy integralmente em português. "Deixar melhor": fluxos realmente funcionais (geração simulada com progresso real, créditos, biblioteca, export), sem estado vazio.
+- 2026-12-08 · Pipeline de geração SIMULADO (timers no servidor + SSE) — sem custo de API. Estágios reais do brief (validate→script→tts→align→lipsync→compose→encode→upload→ready) viram steps com delay e progresso.
+- 2026-12-08 · Postgres local em cluster próprio (porta 5544, trust) para persistência real+seed+RLS; app conecta como owner (RLS presente, bypass do owner no demo).
+- 2026-12-08 · Geração REAL sem custo, reusando recursos locais: roteiro via Ollama local (qwen4-livre), voz pt-BR via `say` do macOS (Fernanda/Felipe/Eddy por gênero), timestamps por frase (duração do segmento, sem depender de whisper), composição vertical via ffmpeg (zoompan + legenda queimada + locução + cartão CTA). Lipsync = retrato em movimento + voz (sem morph labial). Assets servidos de /public/videos.
+- 2026-12-08 · Stripe: chave live do Orkestrion injetada em .env.local; checkout por price_data inline (brl). Pagar de fato é ação do dono. Pix/e-mail ficam mockados (OpenPix/Resend ausentes localmente).
+- 2026-12-08 · DB isolado (cluster 5544 / db duble). Não usar raiox_auth do Orkestrion para não tocar no site.

@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #16161a;
+  --surface-2: #1f1f24;
+  --line: #1e1e24;
+  --panel: #2a2a30;
+  --text: #ffffff;
+  --muted: #a0a0b4;
+  --accent: #c43bc1;
+  --accent2: #7c3aed;
+}
+
+/* Fontes locais (public/fonts) */
+@font-face {
+  font-family: "Redaction";
+  src: url("/fonts/Redaction20-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sohne";
+  src: url("/fonts/TestSohne-Leicht-BF663d89cd4952e.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sohne";
+  src: url("/fonts/TestSohne-Kraftig-BF663d89cd37e26.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/InstrumentSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-VariableFont_opsz,wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .glass {
+    background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-accent {
+    background-color: var(--accent);
+    color: #fff;
+    border-radius: 9999px;
+    transition: opacity 0.15s ease;
+  }
+
+  .btn-accent:hover {
+    opacity: 0.85;
+  }
+
+  .serif {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+  }
+
+  .font-heading {
+    font-family: "Redaction", "Instrument Serif", Georgia, serif;
+    font-style: italic;
+  }
+
+  .font-display {
+    font-family: "Sohne", Inter, sans-serif;
+  }
+
+  .glow {
+    box-shadow: 0 6px 18px -10px var(--accent);
+  }
+}
+
+/* Scrollbar fina */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Contorno de legenda nos cards de template */
+.thumb-caption {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.9),
+    0 0 12px rgba(0, 0, 0, 0.6);
+}

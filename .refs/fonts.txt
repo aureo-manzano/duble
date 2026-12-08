@@ -1,0 +1,8 @@
+/fonts/InstrumentSerif-Italic.ttf
+/fonts/InstrumentSerif-Regular.ttf
+/fonts/Inter-VariableFont_opsz,wght-latin.woff2
+/fonts/Inter-VariableFont_opsz,wght.ttf
+/fonts/Inter-VariableFont_opsz,wght.woff2
+/fonts/Redaction20-Italic.otf
+/fonts/TestSohne-Kraftig-BF663d89cd37e26.otf
+/fonts/TestSohne-Leicht-BF663d89cd4952e.otf

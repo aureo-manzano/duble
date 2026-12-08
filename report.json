@@ -1,0 +1,76 @@
+{
+  "agent": "coder",
+  "task": "Duble: criar camada de API + pipeline de geração REAL (lib/workspace.ts, lib/ollama.ts, lib/prompts.ts, lib/pipeline.ts, 12 rotas /api/*, scripts/pipeline-demo.ts) sem tocar em arquivos existentes; provas: build + demo ready.",
+  "status": "done",
+  "confidence": 0.9,
+  "claims": [
+    {
+      "claim": "lib/workspace.ts exporta getWs/debit/credit com transação SELECT FOR UPDATE, ledger com balance_after e dívida única no plano free",
+      "source": "file:/Users/aureomanzano/Documents/duble/lib/workspace.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "lib/ollama.ts faz POST ${OLLAMA_URL}/api/chat com think:false, format json opcional, timeout 120s e 1 retry em content vazio",
+      "source": "file:/Users/aureomanzano/Documents/duble/lib/ollama.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "lib/prompts.ts exporta SYSTEM_HOOK, SYSTEM_SCRIPT, SYSTEM_EXTRACT, SYSTEM_COMPRESS em pt-BR (frases <=12 palavras, proibidos descubra/revolucionário/incrível, roteiro 4 blocos, JSON de extração completo)",
+      "source": "file:/Users/aureomanzano/Documents/duble/lib/prompts.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "lib/pipeline.ts runPipeline grava status/progress (scripting 10 → tts 35 → composing 60 → encoding 85 → uploading 95 → ready 100), deriva segmentos por [.!?], usa renderVideo e em erro grava failed + failures sem lançar",
+      "source": "file:/Users/aureomanzano/Documents/duble/lib/pipeline.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "12 rotas criadas em app/api (analyze, scripts/generate, videos CRUD+stream+retry+cancel, exports, credits/topup, actors, swipe) com runtime nodejs e validação de workspace",
+      "source": "file:/Users/aureomanzano/Documents/duble/app/api",
+      "exit_code": 0
+    },
+    {
+      "claim": "pnpm build sai 0 com todas as rotas /api/* listadas como dinâmicas",
+      "source": "cmd:cd /Users/aureomanzano/Documents/duble && pnpm build",
+      "exit_code": 0
+    },
+    {
+      "claim": "scripts/pipeline-demo.ts imprime 'DEMO ready /videos/ff6c3bd8-c0e6-405f-9383-f231fc71a36d.mp4' e sai 0",
+      "source": "cmd:cd /Users/aureomanzano/Documents/duble && pnpm exec tsx scripts/pipeline-demo.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "arquivo gerado existe (1.2 MB) e ffprobe mede 8.5s de duração",
+      "source": "cmd:ffprobe -v error -show_entries format=duration -of csv=p=0 public/videos/ff6c3bd8-c0e6-405f-9383-f231fc71a36d.mp4",
+      "exit_code": 0
+    }
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/lib/workspace.ts",
+    "/Users/aureomanzano/Documents/duble/lib/ollama.ts",
+    "/Users/aureomanzano/Documents/duble/lib/prompts.ts",
+    "/Users/aureomanzano/Documents/duble/lib/pipeline.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/analyze/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/scripts/generate/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/videos/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/videos/[id]/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/videos/[id]/stream/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/videos/[id]/retry/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/videos/[id]/cancel/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/exports/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/credits/topup/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/actors/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/swipe/route.ts",
+    "/Users/aureomanzano/Documents/duble/scripts/pipeline-demo.ts"
+  ],
+  "commands_run": [
+    {"cmd": "cd /Users/aureomanzano/Documents/duble && pnpm build", "exit_code": 0},
+    {"cmd": "cd /Users/aureomanzano/Documents/duble && pnpm exec tsx scripts/pipeline-demo.ts", "exit_code": 0},
+    {"cmd": "ffprobe -v error -show_entries format=duration -of csv=p=0 public/videos/ff6c3bd8-c0e6-405f-9383-f231fc71a36d.mp4", "exit_code": 0}
+  ],
+  "open_issues": [
+    "Sessão paralela (outra submissão do mesmo projeto) já tinha criado rotas e lib/resolveWs.ts; adotei resolveWsId em vez de duplicar wsId() nas rotas.",
+    "lib/db.ts não carrega .env.local: as rotas só rodam via next build/start (que lê .env.local); tsx avulso nos scripts precisa do loader próprio (pipeline-demo tem).",
+    "Dívida free: debit libera UMA vez com saldo<=0; segunda chamada falha por saldo<0."
+  ]
+}
