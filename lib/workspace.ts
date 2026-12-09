@@ -1,5 +1,5 @@
 // Workspace efetivo + débito/crédito de créditos com ledger.
-import { pool, query } from "./db";
+import { getPool, query } from "./db";
 import { getDemoWorkspace } from "./auth";
 
 export type Ws = {
@@ -34,7 +34,7 @@ export async function debit(
   reason: string,
   refId: string | null = null,
 ): Promise<number> {
-  const c = await pool.connect();
+  const c = await getPool().connect();
   try {
     await c.query("begin");
     const { rows } = await c.query<{ plan: string; credits_balance: number }>(
@@ -70,7 +70,7 @@ export async function credit(
   reason: string,
   refId: string | null = null,
 ): Promise<number> {
-  const c = await pool.connect();
+  const c = await getPool().connect();
   try {
     await c.query("begin");
     const { rows } = await c.query<{ credits_balance: number }>(

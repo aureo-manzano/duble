@@ -1,7 +1,7 @@
 // Pipeline REAL de geração: roteiro → SCRIPT_FINALIZE → voz `say` + ffmpeg (lib/render.ts) → /public/videos.
 import { mkdirSync, copyFileSync } from "node:fs";
 import path from "node:path";
-import { pool, query } from "./db";
+import { query } from "./db";
 import { renderVideo, normalizeAspect, type Aspect } from "./render";
 import { chat } from "./ollama";
 import { SYSTEM_COMPRESS } from "./prompts";
@@ -73,13 +73,13 @@ export async function finalizeScript(bodyText: string, targetDurS: number): Prom
   } catch {
     // Ollama fora: cai no corte heurístico abaixo.
   }
-  return toSegments(cutProblemBlock(words, target));
+  return toSegments(cutProblemBlock(bodyText, target));
 }
 
 /** Corte sem LLM: remove frases do meio (bloco do problema), preservando início (hook) e fim (CTA). */
-function cutProblemBlock(words: string[], target: number): string {
-  let out = words.join(" ");
-  const sentences = out.split(/(?<=[.!?])\s+/);
+function cutProblemBlock(text: string, target: number): string {
+  const sentences = text.trim().split(/(?<=[.!?])\s+/);
+  let out = text.trim();
   while (out.split(/\s+/).length > target && sentences.length > 3) {
     // remove a frase do meio (índice 1..len-2), preferindo a mais curta (problema é "gordura")
     let cutIdx = 1;
