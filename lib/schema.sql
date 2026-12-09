@@ -155,6 +155,8 @@ CREATE INDEX IF NOT EXISTS idx_videos_workspace_created ON videos(workspace_id, 
 CREATE INDEX IF NOT EXISTS idx_scripts_workspace_score ON scripts(workspace_id, hook_score DESC);
 CREATE INDEX IF NOT EXISTS idx_ledger_workspace_created ON credit_ledger(workspace_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_actors_active_region ON actors(is_active, region);
+-- Webhooks idempotentes por event_id (name = "stripe:<id>" / "pix:<id>").
+CREATE UNIQUE INDEX IF NOT EXISTS idx_events_ws_name ON events(workspace_id, name);
 
 -- RLS: tabelas de domínio (escopadas por workspace).
 -- FOR ALL cobre INSERT também; a policy de INSERT exige WITH CHECK.

@@ -202,7 +202,7 @@ export async function renderVideo(opts: RenderOptions): Promise<RenderResult> {
           ].join(',');
           await run(
             'ffmpeg',
-            ['-y', '-loop', '1', '-i', brollImg, '-vf', vf, '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', out],
+            ['-y', '-loop', '1', '-i', brollImg, '-t', d.toFixed(3), '-vf', vf, '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', out],
             `ffmpeg b-roll ${i}`,
           );
           brollVids[i] = out;

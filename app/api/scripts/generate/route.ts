@@ -12,6 +12,8 @@ import { SYSTEM_HOOK } from "@/lib/prompts";
 
 export async function POST(req: Request) {
   try {
+    // Idempotency-Key: aceita e ecoa; sem store de resultado (single-process local).
+    const idemKey = req.headers.get("idempotency-key");
     const jar = await cookies();
     const w = jar.get("ws")?.value || "ws_demo";
     const wsId = await resolveWsId(w);
@@ -48,7 +50,7 @@ export async function POST(req: Request) {
       );
       out.push({ id: rows[0].id, hook_text: h.hook.trim(), angle: h.angle ?? "", why_it_works: h.why_it_works ?? "", hook_score: Number(h.hook_score) });
     }
-    return NextResponse.json({ scripts: out });
+    return NextResponse.json({ scripts: out, ...(idemKey ? { idempotency_key: idemKey } : {}) });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     const status = msg.startsWith("Créditos insuficientes") ? 402 : 500;

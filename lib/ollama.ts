@@ -1,6 +1,8 @@
 // Cliente do Ollama local (POST /api/chat, não-stream).
-const OLLAMA_URL = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434";
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? "qwen4-livre:latest";
+import { env } from "./config";
+
+const OLLAMA_URL = env.OLLAMA_URL;
+const OLLAMA_MODEL = env.OLLAMA_MODEL;
 
 export type ChatResult = {
   content: string;

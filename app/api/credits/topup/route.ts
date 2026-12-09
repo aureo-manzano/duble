@@ -9,12 +9,14 @@ import { resolveWsId } from "@/lib/resolveWs";
 
 export async function POST(req: Request) {
   try {
+    // Idempotency-Key: aceita e ecoa; sem store de resultado (single-process local).
+    const idemKey = req.headers.get("idempotency-key");
     const jar = await cookies();
     const ws = jar.get("ws")?.value || "ws_demo";
     const wsIdRes = await resolveWsId(ws);
     const { pack = 10 } = await req.json();
     const bal = await credit(wsIdRes, Number(pack), "topup", null);
-    return NextResponse.json({ credits: bal });
+    return NextResponse.json({ credits: bal, ...(idemKey ? { idempotency_key: idemKey } : {}) });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return NextResponse.json({ error: msg }, { status: 500 });

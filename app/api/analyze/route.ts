@@ -7,8 +7,10 @@ export const runtime = "nodejs";
 export const maxDuration = 25;
 
 /** POST /api/analyze {url} — extrai dados do produto do site via Ollama. */
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   try {
+    // Idempotency-Key: aceita e ecoa; sem store de resultado (single-process local).
+    const idemKey = req.headers.get("idempotency-key");
     const ws = await getWs();
     const { url } = (await req.json()) as { url?: string };
     const target = (url ?? "").trim();
@@ -49,7 +51,7 @@ export async function POST(req: NextRequest) {
           }
         : { name: "", niche: "outro", price_brl: null, benefits: [], objections: [], proof_points: [], tone: "direto" };
 
-    return NextResponse.json({ ...out, ws: ws.workspace_id });
+    return NextResponse.json({ ...out, ws: ws.workspace_id, ...(idemKey ? { idempotency_key: idemKey } : {}) });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return NextResponse.json({ error: msg }, { status: 502 });

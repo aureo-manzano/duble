@@ -17,6 +17,8 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
     const { rows } = await query<{ status: string }>(`select status from videos where id = $1`, [id]);
     if (rows.length === 0) return NextResponse.json({ error: "não encontrado" }, { status: 404 });
     const st = rows[0].status;
+    // Idempotente: reenviar cancel num vídeo já canceled não duplica refund nem muda estado.
+    if (st === "canceled") return NextResponse.json({ ok: true });
     const bloqueado = ["composing","encoding","uploading","ready","failed"].includes(st);
     if (bloqueado) return NextResponse.json({ ok: false, reason: "não é possível cancelar neste estágio" }, { status: 400 });
     await query(`update videos set status = 'canceled', updated_at = now() where id = $1`, [id]);

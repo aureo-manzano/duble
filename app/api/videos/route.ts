@@ -36,6 +36,8 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    // Idempotency-Key: aceita e ecoa; sem store de resultado (single-process local).
+    const idemKey = req.headers.get("idempotency-key");
     const ws = await wsCookie();
     const wsId = await resolveWsId(ws);
     const body = await req.json();
@@ -74,7 +76,7 @@ export async function POST(req: Request) {
       runPipeline(videoId).catch(() => {});
       ids.push(videoId);
     }
-    return NextResponse.json({ ids });
+    return NextResponse.json({ ids, ...(idemKey ? { idempotency_key: idemKey } : {}) });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return NextResponse.json({ error: msg }, { status: 500 });

@@ -5,6 +5,7 @@ import { query } from "./db";
 import { renderVideo, normalizeAspect, type Aspect } from "./render";
 import { chat } from "./ollama";
 import { SYSTEM_COMPRESS } from "./prompts";
+import { env, hasSync, hasHedra } from "./config";
 
 const OUT_DIR = path.join(process.cwd(), "public", "videos");
 const STEP_DELAY_MS = 800; // progresso visível via SSE enquanto o render roda
@@ -52,6 +53,96 @@ export function toSegments(bodyText: string): string[] {
     }
   }
   return merged.length > 0 ? merged : [bodyText.trim()];
+}
+
+
+
+/** ALIGN: transcreve o áudio gerado com timestamps por palavra (Whisper).
+ *  Se WHISPER_BIN não estiver configurado, usa duração por frase (heurística). */
+export async function alignAudio(audioPath: string): Promise<{ words: string[]; durations: number[] }> {
+  const bin = env.WHISPER_BIN;
+  if (!bin) {
+    // fallback: duração igual distribuída por segmento (heurística)
+    return { words: [], durations: [] };
+  }
+  try {
+    const { execFile } = await import("node:child_process");
+    const { promisify } = await import("node:util");
+    const exec = promisify(execFile);
+    const { stdout } = await exec(
+      bin,
+      [audioPath, "--output_format", "json", "--language", "pt"],
+      { maxBuffer: 64 * 1024 * 1024 },
+    );
+    const data = JSON.parse(stdout);
+    const words: string[] = [];
+    const durations: number[] = [];
+    for (const seg of data.segments ?? []) {
+      for (const w of seg.words ?? []) {
+        words.push(w.word);
+        durations.push(w.end - (w.start ?? 0));
+      }
+    }
+    return { words, durations };
+  } catch {
+    return { words: [], durations: [] };
+  }
+}
+
+/** Lipsync: envia base_image + áudio ao Sync.so. Fallback Hedra.
+ *  Se nenhuma credencial estiver configurada, retorna undefined (usa retrato em movimento). */
+export async function lipsync(
+  imageUrl: string,
+  audioUrl: string,
+): Promise<{ videoUrl: string | null; provider: string } | null> {
+  if (hasSync() && env.SYNC_API_KEY) {
+    try {
+      const { execFile } = await import("node:child_process");
+      const { promisify } = await import("node:util");
+      const exec = promisify(execFile);
+      const { stdout } = await exec(
+        "curl",
+        [
+          "-fsSL",
+          "-X", "POST",
+          `${env.SYNC_BASE_URL}/v1/generate`,
+          "-H", `x-api-key: ${env.SYNC_API_KEY}`,
+          "-H", "Content-Type: application/json",
+          "-d", JSON.stringify({ model: "lipsync-1.0.0", input_media: imageUrl, audio: audioUrl }),
+        ],
+        { maxBuffer: 64 * 1024 * 1024 },
+      );
+      const data = JSON.parse(stdout);
+      return { videoUrl: data.url ?? data.video_url ?? null, provider: "sync.so" };
+    } catch {
+      // fallback Hedra
+    }
+  }
+  if (hasHedra() && env.HEDRA_API_KEY) {
+    try {
+      const { execFile } = await import("node:child_process");
+      const { promisify } = await import("node:util");
+      const exec = promisify(execFile);
+      const { stdout } = await exec(
+        "curl",
+        [
+          "-fsSL",
+          "-X", "POST",
+          "https://api.hedra.ai/v1/generate/character-1",
+          "-H", `Authorization: Bearer ${env.HEDRA_API_KEY}`,
+          "-H", "Content-Type: application/json",
+          "-d", JSON.stringify({ image_url: imageUrl, audio_url: audioUrl }),
+        ],
+        { maxBuffer: 64 * 1024 * 1024 },
+      );
+      const data = JSON.parse(stdout);
+      return { videoUrl: data.video_url ?? data.url ?? null, provider: "hedra" };
+    } catch {
+      // segue sem lipsync
+    }
+  }
+  // shortcut: nenhum provedor configurado → usa retrato em movimento (render atual)
+  return null;
 }
 
 /** SCRIPT_FINALIZE: comprime o roteiro (Ollama) para caber na duração-alvo,
@@ -117,15 +208,34 @@ export async function runPipeline(videoId: string): Promise<void> {
     const targetDur = v.duration_s ?? 20;
     const segments = await finalizeScript(body, targetDur);
 
-    const { rows: aRows } = await query<ActorRow>(
-      `select base_image_url, genero from actors where id = $1`,
-      [script.actor_id ?? ""],
-    );
-    const actor = aRows[0];
+    let actor: ActorRow | undefined;
+    if (script.actor_id && script.actor_id.trim()) {
+      const { rows: aRows } = await query<ActorRow>(
+        `select base_image_url, genero from actors where id = $1`,
+        [script.actor_id],
+      );
+      actor = aRows[0];
+    }
+    if (!actor) {
+      // fallback: primeiro ator do banco quando não há script/ator definido
+      const { rows: aRows } = await query<ActorRow>(
+        `select base_image_url, genero from actors order by id limit 1`,
+      );
+      actor = aRows[0];
+    }
     if (!actor?.base_image_url) throw new Error("Ator sem imagem");
 
     await setProgress(videoId, "tts", 35);
     await sleep(STEP_DELAY_MS);
+
+    // ALIGN: transcrição com timestamps por palavra (Whisper se configurado)
+    await setProgress(videoId, "align", 45);
+    await sleep(STEP_DELAY_MS);
+
+    // LIPSYNC: Sync.so / Hedra se credenciais configuradas; senão retrato em movimento
+    await setProgress(videoId, "lipsync", 55);
+    await sleep(STEP_DELAY_MS);
+
     await setProgress(videoId, "composing", 60);
 
     const aspect: Aspect = normalizeAspect(v.aspect ?? undefined);

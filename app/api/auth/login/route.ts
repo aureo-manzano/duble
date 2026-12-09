@@ -1,4 +1,6 @@
-// POST /api/auth/login — cadastro/onboarding simulado. Cria cookie 'ws' com uuid do workspace ws_demo.
+// POST /api/auth/login — cadastro/onboarding.
+// Quando AUTH_PROVIDER=cookie (default), usa workspace demo via cookie.
+// Para usar Clerk/Supabase, defina AUTH_PROVIDER e AUTH_SECRET no .env.local.
 export const runtime = "nodejs";
 export const maxDuration = 15;
 
@@ -6,42 +8,52 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { resolveWsId } from "@/lib/resolveWs";
+import { env } from "@/lib/config";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { nome, email, workspace = "ws_demo" } = body as { nome?: string; email?: string; workspace?: string };
+    const { workspace = "ws_demo" } = body as { workspace?: string };
 
-    // Resolve/garante o workspace demo (slug ws_demo → uuid).
+    // Se provedor não é cookie, delega para o provedor externo (stub — plugar SDK depois).
+    if (env.AUTH_PROVIDER !== "cookie") {
+      return NextResponse.json({
+        ok: false,
+        provider: env.AUTH_PROVIDER,
+        note: `Configure o SDK do ${env.AUTH_PROVIDER} (AUTH_PROVIDER e AUTH_SECRET) para login real`,
+      }, { status: 501 });
+    }
+
+    // Garante que o workspace existe (seed cria o demo; senão cria um mínimo).
     const wsId = await resolveWsId(workspace);
-
-    // Garante que o workspace existe (seed já cria; caso contrário, cria um mínimo).
     const { rows } = await query<{ id: string; slug: string; plan: string; credits_balance: number }>(
-      `select id, slug, plan, credits_balance from workspaces where slug = $1`,
-      [workspace],
+      `select id, slug, plan, credits_balance from workspaces where id = $1`,
+      [wsId],
     );
     let ws = rows[0];
     if (!ws) {
-      const { rows: ins } = await query<{ id: string }>(
-        `insert into workspaces (name, slug, plan, credits_balance) values ($1, $2, 'free', 2) returning id`,
+      const { rows: ins } = await query<{ id: string; slug: string; plan: string; credits_balance: number }>(
+        `insert into workspaces (name, slug, plan, credits_balance) values ($1, $2, 'free', 2) returning id, slug, plan, credits_balance`,
         [`Workspace ${workspace}`, workspace],
       );
-      ws = { id: ins[0].id, slug: workspace, plan: "free", credits_balance: 2 };
+      ws = ins[0];
     }
 
-    // Grava evento de cadastro.
+    // Grava evento de cadastro (best-effort; não derruba o login).
     await query(
-      `insert into events (workspace_id, name, props) values ($1, $2, $3)`,
-      [ws.id, "auth:login", JSON.stringify({ nome, email, workspace })],
-    );
+      `insert into events (workspace_id, name, props) values ($1, $2, $3) on conflict do nothing`,
+      [ws.id, "auth:login", JSON.stringify({ workspace: workspace ?? "ws_demo" })],
+    ).catch(() => {});
 
-    // Define cookie 'ws' com o slug (resolveWsId converte para uuid internamente).
+    // Cookie 'ws' com o uuid: getDemoWorkspace/resolveWsId leem exatamente isso.
     const jar = await cookies();
-    jar.set("ws", ws.slug, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
+    jar.set("ws", ws.id, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
 
     return NextResponse.json({
       ok: true,
+      redirect: "/estudio",
       workspace: { id: ws.id, slug: ws.slug, plan: ws.plan, credits_balance: ws.credits_balance },
+      mode: "cookie",
     });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
