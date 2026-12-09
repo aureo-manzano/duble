@@ -34,7 +34,7 @@ export async function debit(
   reason: string,
   refId: string | null = null,
 ): Promise<number> {
-  const c = await getPool().connect();
+  const pool = getPool(); if (!pool) throw new Error("Banco indisponível: configure DATABASE_URL"); const c = await pool.connect();
   try {
     await c.query("begin");
     const { rows } = await c.query<{ plan: string; credits_balance: number }>(
@@ -70,7 +70,7 @@ export async function credit(
   reason: string,
   refId: string | null = null,
 ): Promise<number> {
-  const c = await getPool().connect();
+  const pool = getPool(); if (!pool) throw new Error("Banco indisponível: configure DATABASE_URL"); const c = await pool.connect();
   try {
     await c.query("begin");
     const { rows } = await c.query<{ credits_balance: number }>(
