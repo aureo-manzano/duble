@@ -17,6 +17,8 @@ const FONT_BOLD = '/System/Library/Fonts/Supplemental/Arial Black.ttf';
 const FONT_REG = '/System/Library/Fonts/Supplemental/Arial.ttf';
 const CTA_DUR_S = 1.5;
 
+export type Aspect = '9:16' | '4:5' | '1:1';
+
 export interface RenderOptions {
   segments: string[];
   actor: { imgUrl: string; genero: 'F' | 'M' };
@@ -25,12 +27,23 @@ export interface RenderOptions {
   outDir: string;
   id: string;
   watermark?: string;
+  /** Formato de saída; padrão 9:16 (1080x1920). */
+  aspect?: Aspect;
+  /** Imagem do produto p/ cenas de B-roll entre os cortes do ator (opcional). */
+  brollImgUrl?: string;
 }
 
 export interface RenderResult {
   path: string;
   duration_s: number;
   thumb: string;
+}
+
+/** Aceita "9:16" ou "9x16"; desconhecido cai em 9:16. */
+export function normalizeAspect(v: string | undefined): Aspect {
+  if (v === '4:5' || v === '4x5' || v === '4_5') return '4:5';
+  if (v === '1:1' || v === '1x1') return '1:1';
+  return '9:16';
 }
 
 async function run(bin: string, args: string[], label: string): Promise<void> {
@@ -80,16 +93,28 @@ function drawtext(file: string, font: string, extra: string): string {
 
 export async function renderVideo(opts: RenderOptions): Promise<RenderResult> {
   const { segments, actor, cta, outDir, id, watermark } = opts;
+  const aspect = opts.aspect ?? '9:16';
+  // dimensões reais: 9:16→1080x1920, 4:5→1080x1350, 1:1→1080x1080
+  const DIMS: Record<string, [number, number]> = {
+    '9:16': [1080, 1920],
+    '4:5': [1080, 1350],
+    '1:1': [1080, 1080],
+  };
+  const [W, H] = DIMS[aspect] ?? DIMS['9:16'];
   mkdirSync(outDir, { recursive: true });
   const work = mkdtempSync(path.join(os.tmpdir(), `duble-render-`));
 
   try {
     // --- imagem do ator -----------------------------------------------
-    let img = actor.imgUrl;
-    if (/^https?:\/\//i.test(img)) {
-      img = path.join(work, `${id}.jpg`);
-      await run('curl', ['-fsSL', '-o', img, actor.imgUrl], 'curl ator');
-    }
+    const fetchImg = async (url: string, name: string, label: string): Promise<string> => {
+      if (/^https?:\/\//i.test(url)) {
+        const dst = path.join(work, name);
+        await run('curl', ['-fsSL', '-o', dst, url], label);
+        return dst;
+      }
+      return url;
+    };
+    let img = await fetchImg(actor.imgUrl, `${id}.jpg`, 'curl ator');
     if (!existsSync(img)) throw new Error(`Imagem do ator não encontrada: ${actor.imgUrl}`);
 
     // --- voz -------------------------------------------------------------
@@ -153,9 +178,44 @@ export async function renderVideo(opts: RenderOptions): Promise<RenderResult> {
     }
 
     // --- vídeo por segmento (Ken Burns + legenda) --------------------------
+    // B-roll: até 2 cenas de produto (imagem estática + zoompan leve) inseridas
+    // entre os cortes do ator; duração é rateada do total dos segmentos.
+    const nSeg = segments.length;
+    const segDursEff: number[] = [...segDurs];
+    const brollVids: (string | undefined)[] = segments.map(() => undefined);
+    if (opts.brollImgUrl) {
+      const brollImg = await fetchImg(opts.brollImgUrl, `${id}-broll.jpg`, 'curl b-roll');
+      if (existsSync(brollImg)) {
+        const n = nSeg >= 4 ? 2 : 1; // cena por metade, no máximo 2
+        const cut = nSeg >= 4 ? Math.floor(nSeg / 2) : nSeg; // entre a 1ª e a 2ª metade
+        const half = segDurs.slice(0, cut).reduce((a, b) => a + b, 0) / 2;
+        for (const i of [cut - 1, cut]) {
+          const d = Math.min(Math.max(half / 2, 1), 2); // ≤2s cada, rateado do total
+          segDursEff[i] = d;
+          const frames = Math.max(1, Math.round(d * 30));
+          const out = path.join(work, `broll_${i}.mp4`);
+          const vf = [
+            'scale=1400:2489:force_original_aspect_ratio=increase',
+            `crop=${W}:${H}`,
+            `zoompan=z='min(1.06+0.0006*on,1.12)':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=${frames}:s=${W}x${H}:fps=30`,
+            'format=yuv420p',
+          ].join(',');
+          await run(
+            'ffmpeg',
+            ['-y', '-loop', '1', '-i', brollImg, '-vf', vf, '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', out],
+            `ffmpeg b-roll ${i}`,
+          );
+          brollVids[i] = out;
+        }
+      }
+    }
     const segVideos: string[] = [];
     for (let i = 0; i < segments.length; i++) {
-      const frames = Math.max(1, Math.round(segDurs[i] * 30));
+      if (brollVids[i]) {
+        segVideos.push(brollVids[i] as string);
+        continue;
+      }
+      const frames = Math.max(1, Math.round(segDursEff[i] * 30));
       // zoom alternado: even entra (1→1.12), odd sai (1.12→1) + offset vertical ímpar
       const z = i % 2 === 0 ? `min(1+0.0012*on,1.12)` : `max(1.12-0.0012*on,1.0)`;
       const dy = i % 2 === 0 ? -20 : 40;
@@ -164,8 +224,8 @@ export async function renderVideo(opts: RenderOptions): Promise<RenderResult> {
       writeFileSync(capTxt, wrapCaps(segments[i]));
       const vf = [
         'scale=1400:2489:force_original_aspect_ratio=increase',
-        'crop=1080:1920',
-        `zoompan=z='${z}':x='(iw-iw/zoom)/2':y='${yExpr}':d=${frames}:s=1080x1920:fps=30`,
+        `crop=${W}:${H}`,
+        `zoompan=z='${z}':x='(iw-iw/zoom)/2':y='${yExpr}':d=${frames}:s=${W}x${H}:fps=30`,
         drawtext(
           capTxt, FONT_BOLD,
           'fontcolor=white:fontsize=64:line_spacing=8:borderw=9:bordercolor=black@0.85:x=(w-text_w)/2:y=h*0.60',
@@ -193,7 +253,7 @@ export async function renderVideo(opts: RenderOptions): Promise<RenderResult> {
     await run(
       'ffmpeg',
       [
-        '-y', '-f', 'lavfi', '-i', `color=c=0xc026d3:s=1080x1920:r=30:d=${CTA_DUR_S}`,
+        '-y', '-f', 'lavfi', '-i', `color=c=0xc026d3:s=${W}x${H}:r=30:d=${CTA_DUR_S}`,
         '-vf', ctaVf, '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', ctaVideo,
       ],
       'cartão CTA',
@@ -225,7 +285,7 @@ export async function renderVideo(opts: RenderOptions): Promise<RenderResult> {
 
     // --- thumb ------------------------------------------------------------------
     const thumb = path.join(outDir, `${id}.jpg`);
-    await run('ffmpeg', ['-y', '-ss', '1', '-i', finalPath, '-frames:v', '1', '-vf', 'scale=540:960', thumb], 'thumb');
+    await run('ffmpeg', ['-y', '-ss', '1', '-i', finalPath, '-frames:v', '1', '-vf', `scale=${W / 2}:${H / 2}`, thumb], 'thumb');
 
     const duration = await probeDuration(finalPath);
     if (!Number.isFinite(duration)) throw new Error(`ffprobe não retornou duração para ${finalPath}`);

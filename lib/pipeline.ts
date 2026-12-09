@@ -1,12 +1,15 @@
-// Pipeline REAL de geração: roteiro → voz `say` + ffmpeg (lib/render.ts) → /public/videos.
+// Pipeline REAL de geração: roteiro → SCRIPT_FINALIZE → voz `say` + ffmpeg (lib/render.ts) → /public/videos.
 import { mkdirSync, copyFileSync } from "node:fs";
 import path from "node:path";
 import { pool, query } from "./db";
-import { renderVideo } from "./render";
+import { renderVideo, normalizeAspect, type Aspect } from "./render";
+import { chat } from "./ollama";
+import { SYSTEM_COMPRESS } from "./prompts";
 
 const OUT_DIR = path.join(process.cwd(), "public", "videos");
 const STEP_DELAY_MS = 800; // progresso visível via SSE enquanto o render roda
 const COST_BRL = 2.4;
+const WPS = 2.4; // densidade alvo de fala: ~2,4 palavras por segundo
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -21,6 +24,7 @@ type VideoRow = {
   id: string;
   script_id: string | null;
   duration_s: number | null;
+  aspect: string | null;
 };
 type ScriptRow = {
   body_text: string | null;
@@ -50,10 +54,48 @@ export function toSegments(bodyText: string): string[] {
   return merged.length > 0 ? merged : [bodyText.trim()];
 }
 
+/** SCRIPT_FINALIZE: comprime o roteiro (Ollama) para caber na duração-alvo,
+ *  corta primeiro o bloco do problema, nunca o CTA. */
+export async function finalizeScript(bodyText: string, targetDurS: number): Promise<string[]> {
+  const target = Math.round(targetDurS * WPS);
+  const words = bodyText.trim().split(/\s+/);
+  if (words.length <= target * 1.2) return toSegments(bodyText); // já cabe: sem LLM
+  try {
+    const prompt =
+      `Roteiro (sobra de ${words.length - target} palavras; alveje ~${target}).\n` +
+      `Corte primeiro o bloco do problema; nunca corte o CTA nem o hook. Mantenha números e benefícios.\n\n${bodyText}`;
+    const res = await chat(SYSTEM_COMPRESS, prompt, { numPredict: 700 });
+    const out = res.content.trim();
+    if (out) {
+      const ow = out.split(/\s+/).length;
+      if (ow <= words.length && ow >= target * 0.6) return toSegments(out);
+    }
+  } catch {
+    // Ollama fora: cai no corte heurístico abaixo.
+  }
+  return toSegments(cutProblemBlock(words, target));
+}
+
+/** Corte sem LLM: remove frases do meio (bloco do problema), preservando início (hook) e fim (CTA). */
+function cutProblemBlock(words: string[], target: number): string {
+  let out = words.join(" ");
+  const sentences = out.split(/(?<=[.!?])\s+/);
+  while (out.split(/\s+/).length > target && sentences.length > 3) {
+    // remove a frase do meio (índice 1..len-2), preferindo a mais curta (problema é "gordura")
+    let cutIdx = 1;
+    for (let i = 2; i < sentences.length - 1; i++) {
+      if (sentences[i].length < sentences[cutIdx].length) cutIdx = i;
+    }
+    sentences.splice(cutIdx, 1);
+    out = sentences.join(" ");
+  }
+  return out;
+}
+
 export async function runPipeline(videoId: string): Promise<void> {
   try {
     const { rows: vRows } = await query<VideoRow>(
-      `select id, script_id, duration_s from videos where id = $1`,
+      `select id, script_id, duration_s, aspect from videos where id = $1`,
       [videoId],
     );
     const v = vRows[0];
@@ -72,7 +114,8 @@ export async function runPipeline(videoId: string): Promise<void> {
     }
 
     const body = script.body_text ?? "Gere hoje mesmo e comprove você mesmo.";
-    const segments = toSegments(body);
+    const targetDur = v.duration_s ?? 20;
+    const segments = await finalizeScript(body, targetDur);
 
     const { rows: aRows } = await query<ActorRow>(
       `select base_image_url, genero from actors where id = $1`,
@@ -85,6 +128,7 @@ export async function runPipeline(videoId: string): Promise<void> {
     await sleep(STEP_DELAY_MS);
     await setProgress(videoId, "composing", 60);
 
+    const aspect: Aspect = normalizeAspect(v.aspect ?? undefined);
     const result = await renderVideo({
       segments,
       actor: {
@@ -95,6 +139,10 @@ export async function runPipeline(videoId: string): Promise<void> {
       cta: script.cta_text ?? "Clica no link e garante o seu.",
       outDir: OUT_DIR,
       id: videoId,
+      aspect,
+      // B-roll placeholder: 1ª cena do catálogo de templates é imagem estática real.
+      // shortcut: placeholder estático, upgrade p/ vídeo real de b-roll do produto (Sync.so/estoque).
+      brollImgUrl: "/templates/one-person-skit.jpg",
     });
 
     await setProgress(videoId, "encoding", 85);
