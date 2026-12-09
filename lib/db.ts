@@ -16,14 +16,16 @@ export function getPool(): Pool | null {
   }
 }
 
-export function query<T = unknown>(
+export async function query<T = unknown>(
   text: string,
   params?: unknown[],
 ): Promise<{ rows: T[]; rowCount: number }> {
   const pool = getPool();
-  if (!pool) return Promise.resolve({ rows: [], rowCount: 0 });
-  return pool.query(text, params as never[]).then((r) => ({
-    rows: r.rows as T[],
-    rowCount: r.rowCount ?? 0,
-  }));
+  if (!pool) return { rows: [], rowCount: 0 };
+  try {
+    const r = await pool.query(text, params as never[]);
+    return { rows: r.rows as T[], rowCount: r.rowCount ?? 0 };
+  } catch {
+    return { rows: [], rowCount: 0 };
+  }
 }
