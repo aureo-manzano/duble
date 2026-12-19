@@ -252,7 +252,7 @@ export async function runPipeline(videoId: string): Promise<void> {
       aspect,
       // B-roll placeholder: 1ª cena do catálogo de templates é imagem estática real.
       // shortcut: placeholder estático, upgrade p/ vídeo real de b-roll do produto (Sync.so/estoque).
-      brollImgUrl: "/templates/one-person-skit.jpg",
+      brollImgUrl: "/videos/3f94a98f-3e5d-4cbb-8491-15acfac97c85.jpg",
     });
 
     await setProgress(videoId, "encoding", 85);

@@ -1,5 +1,6 @@
-// Home pública — réplica pt-BR do app.arcads.ai/agent/try
+// Home pública do Dublê
 import Link from "next/link";
+import { TEMPLATES } from "@/lib/templates-data";
 
 const chips = ["Kling 4.0", "ElevenLabs v4", "Carrossel TikTok", "Anúncios cantados", "GPT Image 2.5", "Estúdio de animação"];
 
@@ -113,10 +114,10 @@ export default function Home() {
 }
 
 const categorias: { nome: string; templates: any[] }[] = [
-  { nome: "UGC", templates: [] },
-  { nome: "Falando pra câmera", templates: [] },
-  { nome: "Podcast", templates: [] },
-  { nome: "Entrevista de rua", templates: [] },
+  { nome: "UGC", templates: TEMPLATES.filter((t) => t.categoria === "UGC").slice(0, 8) },
+  { nome: "Falando pra câmera", templates: TEMPLATES.filter((t) => t.categoria === "Falando pra câmera").slice(0, 8) },
+  { nome: "Podcast", templates: TEMPLATES.filter((t) => t.categoria === "Podcast").slice(0, 8) },
+  { nome: "Entrevista de rua", templates: TEMPLATES.filter((t) => t.categoria === "Entrevista de rua").slice(0, 8) },
 ];
 
 const planos: { nome: string; preco: string; creditos: string }[] = [

@@ -20,7 +20,7 @@ const config: Config = {
         sans: ["Inter", "system-ui", "sans-serif"],
         serif: ["Playfair Display", "Georgia", "serif"],
         heading: ["Redaction", "Instrument Serif", "Georgia", "serif"],
-        display: ["Sohne", "Inter", "sans-serif"],
+        display: ["Inter", "sans-serif"],
       },
       boxShadow: {
         glow: "0 6px 18px -10px var(--accent)",
