@@ -1,0 +1,42 @@
+{
+  "agent": "coder",
+  "task": "S7 sync-arcads.ts",
+  "status": "done",
+  "confidence": 0.95,
+  "claims": [
+    {
+      "claim": "npx tsc --noEmit passa com exit 0 (project type-check inclui scripts/**/*)",
+      "source": "cmd:npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "claim": "--dry-run --from-file .refs/site/agent-try.html imprime {dryRun:true,categories:4,templates:78,firstSlug:\"one-person-skit\",lastSlug:\"rate-the-date\",allBeats:true} e sai com exit 0",
+      "source": "cmd:npx tsx scripts/sync-arcads.ts --dry-run --from-file .refs/site/agent-try.html",
+      "exit_code": 0
+    },
+    {
+      "claim": "Dry-run não escreve nada: shasum -a 256 de lib/templates-data.ts e .refs/api/catalog.json idênticos antes e depois",
+      "source": "cmd:shasum -a 256 lib/templates-data.ts .refs/api/catalog.json",
+      "exit_code": 0
+    },
+    {
+      "claim": "Sem any/@ts-ignore/playwright/puppeteer no script (grep sem correspondências)",
+      "source": "cmd:grep -nE '\\bany\\b|@ts-ignore|playwright|puppeteer' scripts/sync-arcads.ts",
+      "exit_code": 1
+    }
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/scripts/sync-arcads.ts"
+  ],
+  "commands_run": [
+    { "cmd": "npx tsc --noEmit", "exit_code": 0 },
+    { "cmd": "shasum -a 256 lib/templates-data.ts .refs/api/catalog.json", "exit_code": 0 },
+    { "cmd": "npx tsx scripts/sync-arcads.ts --dry-run --from-file .refs/site/agent-try.html", "exit_code": 0 },
+    { "cmd": "shasum -a 256 lib/templates-data.ts .refs/api/catalog.json (após dry-run, diff com antes)", "exit_code": 0 },
+    { "cmd": "grep -nE '\\bany\\b|@ts-ignore|playwright|puppeteer' scripts/sync-arcads.ts", "exit_code": 1 }
+  ],
+  "open_issues": [
+    "Corrida real (--from-file ou live com media) não testada aqui: exige rede/Ollama — pendente para etapa seguinte",
+    "syncMedia tem default limit=40 downloads/execução; gate de media pode reprovar na 1ª corrida real até dois passes"
+  ]
+}

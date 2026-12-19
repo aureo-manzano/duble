@@ -1,0 +1,106 @@
+{
+  "agent": "test-engineer",
+  "task": "Julgar S9/S9b sync real 90 templates",
+  "status": "done",
+  "confidence": 0.95,
+  "claims": [
+    {
+      "claim": "verify.py em report-13.json -> ok:true, 13 verified_claims, 0 failed_claims",
+      "source": "cmd:python3 ~/.config/opencode/gt/verify.py ops/sync/report-13.json",
+      "exit_code": 0
+    },
+    {
+      "claim": "npx tsc --noEmit passa (sem erros)",
+      "source": "cmd:npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "claim": "npm run sync:verify -> exit 0 e JSON {\"ok\":true,\"templates\":90,\"categories\":4,\"baseline\":78,\"missing\":[],\"failures\":[]}",
+      "source": "cmd:npm run sync:verify",
+      "exit_code": 0
+    },
+    {
+      "claim": "npm run build de produção passa",
+      "source": "cmd:npm run build > /tmp/duble-build-judge.log 2>&1",
+      "exit_code": 0
+    },
+    {
+      "claim": "TEMPLATES de lib/templates-data.ts: 90 templates, categorias = exatamente {UGC, Falando pra câmera, Podcast, Entrevista de rua} (0 extra, 0 faltando), 0 templates com nome/quandoUsar vazio ou beats<1",
+      "source": "cmd:npx tsx judge-s9.ts (script temporário, removido)",
+      "exit_code": 0
+    },
+    {
+      "claim": "Amostra de mídia: 3 uuids (01b3eaae, 04e253b8, 0727770e) - shasum -a 256 do mp4 == videoSha e do jpg == posterSha em .arcads-cache/media/<uuid>/meta.json (3c044f22f28e/30d403bb8abd; 7ea6911d5a2d/8594a6333828; df88d4c5da94/927dbba7e60d)",
+      "source": "cmd:shasum -a 256 public/videos/<uuid>.mp4 + meta.json (loop nos 3 primeiros mp4)",
+      "exit_code": 0
+    },
+    {
+      "claim": "git diff --stat HEAD -- lib/types.ts components lib/sync/emit.ts -> vazio (correção foi só em normalize.ts)",
+      "source": "cmd:git diff --stat HEAD -- lib/types.ts components lib/sync/emit.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "git status --short: 9 M (todos esperados + ignorados pré-existentes) + 188 ?? em esperado: lib/sync/, scripts/sync-arcads.{ts,sh}, scripts/verify-parity.ts, ops/, .refs/api/catalogo.20261219.json, public/videos/ (90mp4+90jpg novos), public/atores/ (pré-existente). Único fora da lista nominal: docs/recon/site/ (7 htmls de recon da S8, mesmo escopo)",
+      "source": "cmd:git status --short | sort + agrupamento grep/awk",
+      "exit_code": 0
+    },
+    {
+      "claim": "PROGRESSO.md linha 9 (aceite final) = feito (linha 47 com provas S9b); nota 'S9 julgado ok (test-engineer, 2026-12-19)' appendada sem apagar nada",
+      "source": "file:/Users/aureomanzano/Documents/duble/PROGRESSO.md",
+      "exit_code": 0
+    },
+    {
+      "claim": "public/videos tem 96 mp4 (90 novos untracked + 6 trackeados no HEAD)",
+      "source": "cmd:ls public/videos/*.mp4 | wc -l",
+      "exit_code": 0
+    }
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/PROGRESSO.md"
+  ],
+  "commands_run": [
+    {
+      "cmd": "python3 ~/.config/opencode/gt/verify.py ops/sync/report-13.json",
+      "exit_code": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "cmd": "npm run sync:verify",
+      "exit_code": 0
+    },
+    {
+      "cmd": "npm run build > /tmp/duble-build-judge.log 2>&1",
+      "exit_code": 0
+    },
+    {
+      "cmd": "npx tsx judge-s9.ts (script temporário, removido)",
+      "exit_code": 0
+    },
+    {
+      "cmd": "shasum -a 256 public/videos/<uuid>.mp4 (3 amostras) vs .arcads-cache/media/<uuid>/meta.json",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git diff --stat HEAD -- lib/types.ts components lib/sync/emit.ts",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git status --short",
+      "exit_code": 0
+    },
+    {
+      "cmd": "ls public/videos/*.mp4 | wc -l",
+      "exit_code": 0
+    },
+    {
+      "cmd": "printf >> PROGRESSO.md (nota do júri)",
+      "exit_code": 0
+    }
+  ],
+  "open_issues": [
+    "docs/recon/site/ (7 htmls untracked) não está na lista nominal do brief, mas é artefato de recon da S8 do mesmo escopo sync - julgado esperado, sem ação"
+  ]
+}

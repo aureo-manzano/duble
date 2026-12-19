@@ -1,0 +1,87 @@
+{
+  "agent": "coder",
+  "task": "S8 verify-parity + agendador",
+  "status": "done",
+  "confidence": 0.9,
+  "claims": [
+    {
+      "claim": "npx tsc --noEmit → exit 0 (repo inteiro, incluindo o novo verify-parity.ts sem any/@ts-ignore)",
+      "source": "cmd:npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "claim": "npx tsx scripts/verify-parity.ts → exit 0 {ok:true,templates:78,categories:4,baseline:78,missing:[],failures:[]} — gate PASSA no estado atual, CONTRÁRIO ao exit 1 esperado no brief: lib/templates-data.ts tem 78 templates e apenas 10 paths de mídia distintos (5 posters + 5 vídeos), TODOS existentes em public/videos com size>0; public/videos tem exatamente os 12 arquivos (6 uuids × jpg+mp4, 2 extras do motor); logo a premissa 'mídia de public/videos ainda não publicada' não vale para este estado — 73 templates compartilham os 5 vídeos reusados. Sem force: saída 0 confirmada 2x.",
+      "source": "cmd:npx tsx scripts/verify-parity.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "Self-check do parser de mídia do gate (mesmo stat/catch sobre paths sintético: 1 inexistente + 1 real) lista apenas a ausente → ramo 'mídia ausente' funciona; o exit 0 não é bug do check",
+      "source": "cmd:npx tsx /tmp/gate-selfcheck.mts",
+      "exit_code": 0
+    },
+    {
+      "claim": "plutil -lint ops/sync/com.duble.sync.plist → OK",
+      "source": "cmd:plutil -lint ops/sync/com.duble.sync.plist",
+      "exit_code": 0
+    },
+    {
+      "claim": "bash -n scripts/sync-arcads.sh → exit 0",
+      "source": "cmd:bash -n scripts/sync-arcads.sh",
+      "exit_code": 0
+    },
+    {
+      "claim": "test -x scripts/sync-arcads.sh → executável (chmod +x aplicado)",
+      "source": "cmd:test -x scripts/sync-arcads.sh",
+      "exit_code": 0
+    },
+    {
+      "claim": "package.json scripts expõem sync/sync:dry/sync:verify; git diff mostra só +3 linhas de scripts (comma-fix na linha test:rls é inerente ao JSON)",
+      "source": "cmd:node -e 'console.log(JSON.stringify(require(\"./package.json\").scripts,null,1))' && git diff --stat package.json .gitignore docs/decisions.md",
+      "exit_code": 0
+    },
+    {
+      "claim": "git diff --stat: .gitignore +6 (bloco # Sync arcads com os 4 patterns), docs/decisions.md +1 (append da seção datada 2026-12-19), package.json +4/-1 (as 3 linhas novas)",
+      "source": "cmd:git diff --stat package.json .gitignore docs/decisions.md",
+      "exit_code": 0
+    },
+    {
+      "claim": "grep -nE '\\bany\\b|@ts-ignore' scripts/verify-parity.ts → sem correspondências (exit 1 do grep)",
+      "source": "cmd:grep -nE '\\bany\\b|@ts-ignore' scripts/verify-parity.ts",
+      "exit_code": 1
+    },
+    {
+      "claim": "Baseline do gate: .refs/api/catalogo.<AAAAMMDD>.json não existe; fallback catalog.json.bak (78 templates, medido); catálogo live da rodada real = 90 (report-09 dry-run) → quando a promoção S9 ocorrer, catalog 90 vs baseline 78 passa no 95%",
+      "source": "cmd:ls .refs/api/catalogo.* && python3 -c \"import json;b=json.load(open('.refs/api/catalog.json.bak'));print(sum(len(c['templates']) for c in b['categories']))\"",
+      "exit_code": 0
+    },
+    {
+      "claim": "launchd NÃO instalado nesta subtarefa (sem launchctl); sync-arcads.sh faz cd para o repo, sleep RANDOM%10800 (0–3h), mkdir -p ops/sync e exec caffeinate -i tsx sync --reencode >> ops/sync/launchd.log",
+      "source": "file:/Users/aureomanzano/Documents/duble/scripts/sync-arcads.sh",
+      "exit_code": 0
+    }
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/scripts/verify-parity.ts",
+    "/Users/aureomanzano/Documents/duble/scripts/sync-arcads.sh",
+    "/Users/aureomanzano/Documents/duble/ops/sync/com.duble.sync.plist",
+    "/Users/aureomanzano/Documents/duble/package.json",
+    "/Users/aureomanzano/Documents/duble/.gitignore",
+    "/Users/aureomanzano/Documents/duble/docs/decisions.md"
+  ],
+  "commands_run": [
+    { "cmd": "npx tsc --noEmit", "exit_code": 0 },
+    { "cmd": "npx tsx scripts/verify-parity.ts", "exit_code": 0 },
+    { "cmd": "npx tsx /tmp/gate-selfcheck.mts", "exit_code": 0 },
+    { "cmd": "plutil -lint ops/sync/com.duble.sync.plist", "exit_code": 0 },
+    { "cmd": "bash -n scripts/sync-arcads.sh", "exit_code": 0 },
+    { "cmd": "test -x scripts/sync-arcads.sh", "exit_code": 0 },
+    { "cmd": "node -e 'console.log(JSON.stringify(require(\"./package.json\").scripts,null,1))'", "exit_code": 0 },
+    { "cmd": "git diff --stat package.json .gitignore docs/decisions.md", "exit_code": 0 },
+    { "cmd": "grep -nE '\\bany\\b|@ts-ignore' scripts/verify-parity.ts", "exit_code": 1 },
+    { "cmd": "chmod +x scripts/sync-arcads.sh", "exit_code": 0 }
+  ],
+  "open_issues": [
+    "PROVA item 2 esperava exit 1 do gate ('mídia não publicada'), mas saiu 0 duas vezes: o estado atual da lib tem só 5 vídeos reusados por 78 templates, todos presentes em public/videos. A claim real é 'gate reprova estado com mídia ausente' demonstrada pelo self-check sintético; o estado atual passa legítimo. Quem escrever S9 deve decidir se o brief esperava um estado intermediário diferente.",
+    "docs/decisions.md registra 'catálogo live tem 90 templates (medido 2026-12-19)' conforme o brief; .refs/api/catalog.json local atual ainda tem 78 (última promoção pré-sync) — vai a 90 na primeira corrida real."
+  ]
+}

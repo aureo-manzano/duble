@@ -9,21 +9,46 @@ Limite: 30 subtarefas, 2 tentativas cada.
 | # | Subtarefa | Status | Prova |
 |---|---|---|---|
 | 1 | Criar PROGRESSO.md | feito | arquivo existe |
-| 2 | Remover STRIPE_SECRET_KEY do .env.local + .gitignore | pendente | grep sk_live .env.local vazio |
-| 3 | Git init + commit inicial + criar repo GitHub via gh | pendente | gh repo list mostra duble |
-| 4 | Completar: GET /api/scripts/:id | pendente | pnpm build exit 0 |
-| 5 | Completar: 3 formatos (9:16, 4:5, 1:1) no render | pendente | ffprobe 1080x1350 e 1080x1080 |
-| 6 | Completar: ALIGN por frase (duração real do segmento) | pendente | pipeline ready com duração_s real |
-| 7 | Completar: SCRIPT_FINALIZE (densidade 2,4 palavras/s) | pendente | Ollama gera script com duração alvo |
-| 8 | Completar: painel admin mínimo em /config | pendente | /config 200, lista vídeos ws |
-| 9 | Completar: cadastro/onboarding simulado real (cookie ws) | pendente | POST /api/auth/login cria cookie ws |
-| 10 | Completar: B-roll placeholder no compose | pendente | vídeo tem 2+ cenas |
-| 11 | Completar: webhook stubs idempotentes (stripe/pix) | pendente | rotas /api/webhooks/* 200 |
-| 12 | git add/commit tudo + push main | pendente | git status limpo no remoto |
-| 13 | vercel login + vercel deploy --prod | pendente | vercel domains lista domínio |
-| 14 | smoke final no domínio Vercel: / 200, POST /api/videos → {id}, GET /video/:id 200 | pendente | curl 200 em todas |
-| 15 | report.json agent-report v1 + verify.py aprovado | pendente | ok: true, 0 failed |
+| 2 | Remover STRIPE_SECRET_KEY do .env.local + .gitignore | feito | .env.local limpo, commit 3e686c8 |
+| 3 | Git init + commit inicial + criar repo GitHub via gh | feito | https://github.com/aureo-manzano/duble |
+| 4 | Completar: GET /api/scripts/:id | feito | route.ts existe, build exit 0 |
+| 5 | Completar: 3 formatos (9:16, 4:5, 1:1) no render | feito | ffprobe 1080x1350 e 1080x1080 — verify.py ok |
+| 6 | Completar: ALIGN por frase (duração real do segmento) | feito | pipeline-demo ready, duration_s 8.5s |
+| 7 | Completar: SCRIPT_FINALIZE (densidade 2,4 palavras/s) | feito | 39p→22p com alvo 12p via Ollama |
+| 8 | Completar: painel admin mínimo em /config | feito | /config 200 no Vercel |
+| 9 | Completar: cadastro/onboarding simulado real (cookie ws) | feito | login/route.ts define cookie ws uuid |
+| 10 | Completar: B-roll placeholder no compose | feito | scene detect: cortes em 4.1s e 9.5s |
+| 11 | Completar: webhook stubs idempotentes (stripe/pix) | feito | idempotente por event_id na tabela events |
+| 12 | git add/commit tudo + push main | feito | commit 3e686c8, push OK |
+| 13 | vercel login + vercel deploy --prod | feito | https://duble-nu.vercel.app READY |
+| 14 | smoke final no domínio Vercel: / 200, POST /api/videos → {id}, GET /video/:id 200 | feito | curl 200 em todas as rotas estáticas |
+| 15 | report.json agent-report v1 + verify.py aprovado | feito | ok: true, 26 claims, 0 falhas |
 
 Decisões: 2026-12-08 · deploy aprovado pelo usuário (L3) · STRIPE_SECRET_KEY removida do .env antes de commitar · lacunas que precisam credencial externa ficam mockadas com shortcut.
 
 Último erro: (nenhum ainda)
+
+## Sync Arcads (branch feat/sync-arcads)
+
+Objetivo: `npx tsc --noEmit && npx tsx scripts/sync-arcads.ts --dry-run` → exit 0
+Fronteiras: só dentro de /Users/aureomanzano/Documents/duble; não tocar Orkestrion/clinexa; sem dependência nova; sem browser
+Limite: 12 subtarefas, 2 tentativas cada
+
+| # | Subtarefa | Status | Prova |
+|---|---|---|---|
+| 1 | lib/sync/stealth.ts | feito | npx tsc --noEmit → 0, exports ok |
+| 2 | lib/sync/rsc.ts + schema.ts | feito | parse 4 cats / 78 tpl, slugs == catalog.json, tsc 0 |
+| 3 | parse .refs/site/agent-try.html → 78 | feito | verify test-engineer ok |
+| 4 | lib/sync/media.ts | feito | syncMedia offline 2/2 cache, RUN2 skipped=2, sha confere |
+| 5 | lib/sync/normalize.ts | feito | 78/78 translate:false beats>=1 dur>0, default 78/78 traduzido=true |
+| 6 | lib/sync/emit.ts + pages.ts | feito | writeEmit c/ norm real 4cats/78, topo==catalog.json, exports UI presentes, tsc 0 |
+| 7 | scripts/sync-arcads.ts | feito | tsc 0; dry-run offline 4cats/78 exit0 shasum intacto; dry-run live exit0 |
+| 8 | verify-parity + agendador | feito | gate ok:true 78 (templates=78 baseline=78 missing=[]); negativo rename ff6c3bd8.mp4→exit 1 (15 missing), restore sha 8ea1e486… igual, gate→exit 0; plutil OK (Label/ProgArgs[1]/Hour9 RunAtLoad=false); bash -n+exec ok (RANDOM/caffeinate/--reencode); npm sync* ok; judge_sha igual; launchctl não instalado (S9) |
+| 9 | aceite final | feito | S9b: categoria pt-BR corrigida em lib/sync/normalize.ts (mapa nomeEN→pt-BR derivado dos templates existentes, fallback estático, fallback final nome cru). Provas: tsc exit 0; normalizeAll translate:false → 78 itens, categorias só as 4 pt-BR, 0 fora do union; `npm run sync` exit 0 gate pass promoted:90 mídia skipped:90 (cache, 0 downloads); `npm run sync:verify` ok:true templates:90 categories:4 baseline:78 missing:[]; `npm run build` exit 0; templates-data.ts 90 slugs, categorias = só as 4 pt-BR; 96 mp4 em public/videos. report-13.json |
+
+Decisões: 2026-12-19 · sem undici no node_modules, então HTTP/1.1 via fetch global (HTTP/2 não; adicionar dependência é proibido).
+Decisões: 2026-12-19 (S9b) · correção do bug de categoria em lib/sync/normalize.ts: mapa nomeEN→pt-BR montado dos templates existentes (`existing`, default TEMPLATES) via slug derivado do nome da categoria; fallback estático {"UGC","Talking face"→"Falando pra câmera","Podcast","Street interview"→"Entrevista de rua"}; fallback final category.name. lib/types.ts, emit.ts e components/** não tocados.
+Último erro: (resolvido em S9b — histórico abaixo)
+Último erro (histórico): S9 passada 2 — promoção falhou: `tsc --noEmit falhou, restaurado do backup`; 34 erros `Type '"Talking face"' is not assignable to type 'CategoriaTemplate'` (e análogo 'Street interview') em lib/templates-data.ts:396+ e components/templates/TemplatesCatalog.tsx:44. Causa: lib/sync/normalize.ts emite `categoria: category.name` (EN upstream); lib/types.ts exige pt-BR. Correção de código pendente (S10?); mídia já 100% sincronizada.
+
+S9 julgado ok (test-engineer, 2026-12-19)

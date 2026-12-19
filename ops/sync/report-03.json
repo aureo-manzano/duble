@@ -1,0 +1,68 @@
+{
+  "agent": "test-engineer",
+  "task": "S3 julgar parser RSC",
+  "status": "done",
+  "confidence": 0.95,
+  "claims": [
+    {
+      "claim": "tsc --noEmit exit 0",
+      "source": "cmd:npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "claim": "parseTemplates em .refs/site/agent-try.html → 4 categorias, 78 templates, 0 ZodError, 0 template com steps<1 ou videoUrl/posterUrl vazios",
+      "source": "cmd:npx tsx -e (parse agent-try.html)",
+      "exit_code": 0
+    },
+    {
+      "claim": "uuid de videoUrl == uuid de posterUrl em todos os 78 templates (0 divergências)",
+      "source": "cmd:npx tsx -e (uuid compare)",
+      "exit_code": 0
+    },
+    {
+      "claim": "set de ids do parse == set de slugs de .refs/api/catalog.json (78 slugs, diffs vazias)",
+      "source": "cmd:npx tsx -e (slugs == catalog.json)",
+      "exit_code": 0
+    },
+    {
+      "claim": "parseTemplates('<html></html>') lança Error 'initialCategories não encontrado no HTML'",
+      "source": "cmd:npx tsx -e (teste negativo)",
+      "exit_code": 0
+    },
+    {
+      "claim": "grep any/@ts-ignore em lib/sync/rsc.ts e lib/sync/schema.ts → nenhuma ocorrência (grep exit 1)",
+      "source": "cmd:grep -nE '\\bany\\b|@ts-ignore' lib/sync/rsc.ts lib/sync/schema.ts",
+      "exit_code": 1
+    }
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/PROGRESSO.md"
+  ],
+  "commands_run": [
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "cmd": "npx tsx -e 'parseTemplates(.refs/site/agent-try.html) + comparação com catalog.json'",
+      "exit_code": 0
+    },
+    {
+      "cmd": "npx tsx -e 'parseTemplates(\"<html></html>\") deve lançar'",
+      "exit_code": 0
+    },
+    {
+      "cmd": "grep -nE '\\bany\\b|@ts-ignore' lib/sync/rsc.ts lib/sync/schema.ts",
+      "exit_code": 1
+    },
+    {
+      "cmd": "python3 - (edita PROGRESSO.md linhas 2 e 3)",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python3 ~/.config/opencode/gt/verify.py ops/sync/report-03.json",
+      "exit_code": 0
+    }
+  ],
+  "open_issues": []
+}
