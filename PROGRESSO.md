@@ -52,3 +52,5 @@ Decisões: 2026-12-19 (S9b) · correção do bug de categoria em lib/sync/normal
 Último erro (histórico): S9 passada 2 — promoção falhou: `tsc --noEmit falhou, restaurado do backup`; 34 erros `Type '"Talking face"' is not assignable to type 'CategoriaTemplate'` (e análogo 'Street interview') em lib/templates-data.ts:396+ e components/templates/TemplatesCatalog.tsx:44. Causa: lib/sync/normalize.ts emite `categoria: category.name` (EN upstream); lib/types.ts exige pt-BR. Correção de código pendente (S10?); mídia já 100% sincronizada.
 
 S9 julgado ok (test-engineer, 2026-12-19)
+
+| 10 | Deploy produção (merge main, push, launchd) + verificação ao vivo | feito | merge commit 18de090 (--no-ff feat/sync-arcads, sem conflito); push origin main 3e686c8..18de090 exit 0; launchd: `launchctl list | grep com.duble.sync` → `-  0  com.duble.sync` (bootstrap gui/501 ok, sem kickstart); live: https://duble-nu.vercel.app/ → 200, /templates → 200, slug `sidewalk-try-on` no HTML → 1 (deploy novo no ar no poll 3, ~90s); mp4 novo /videos/49c490a8-4ab5-41e1-935d-8569ee828333.mp4 → 200. report-15.json |

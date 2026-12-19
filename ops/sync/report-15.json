@@ -1,0 +1,136 @@
+{
+  "agent": "coder",
+  "task": "S10 deploy produção (merge main, push, launchd) + verificação ao vivo",
+  "status": "done",
+  "confidence": 0.95,
+  "claims": [
+    {
+      "claim": "Branch feat/sync-arcads tinha 3 commits à frente da main, sem divergência (main é ancestral de HEAD)",
+      "source": "cmd:git log --oneline main..HEAD",
+      "exit_code": 0
+    },
+    {
+      "claim": "Commit do sync criado: ccc240e, 219 files changed, 4323 insertions(+), 861 deletions(-) (sem report.json raiz, pipeline-demo.ts, tsconfig.tsbuildinfo, public/atores, .log de ops/)",
+      "source": "cmd:git commit",
+      "exit_code": 0
+    },
+    {
+      "claim": "Merge --no-ff feat/sync-arcads → main sem conflito: merge commit 18de090",
+      "source": "cmd:git merge --no-ff",
+      "exit_code": 0
+    },
+    {
+      "claim": "Push ok: 3e686c8..18de090 main -> main (sem force-push; origem confirmada depois via ls-remote = 18de090)",
+      "source": "cmd:git ls-remote origin main",
+      "exit_code": 0
+    },
+    {
+      "claim": "launchd instalado: bootstrap gui/$(id -u) ok e launchctl list mostra '-  0  com.duble.sync' (job não disparado — diário 09h)",
+      "source": "cmd:launchctl list | grep com.duble.sync",
+      "exit_code": 0
+    },
+    {
+      "claim": "Home em produção responde 200",
+      "source": "cmd:curl -s -o /dev/null -w %{http_code} https://duble-nu.vercel.app/",
+      "exit_code": 0
+    },
+    {
+      "claim": "/templates em produção responde 200",
+      "source": "cmd:curl -s -o /dev/null -w %{http_code} https://duble-nu.vercel.app/templates",
+      "exit_code": 0
+    },
+    {
+      "claim": "Slug novo sidewalk-try-on presente no HTML de /templates (grep -c = 1) após deploy novo (poll 3, ~90s)",
+      "source": "cmd:curl -s https://duble-nu.vercel.app/templates | grep -c sidewalk-try-on",
+      "exit_code": 0
+    },
+    {
+      "claim": "mp4 novo dos 90 (49c490a8-4ab5-41e1-935d-8569ee828333.mp4 do slug sidewalk-try-on) serve 200 em produção",
+      "source": "cmd:curl -sI https://duble-nu.vercel.app/videos/49c490a8-4ab5-41e1-935d-8569ee828333.mp4",
+      "exit_code": 0
+    },
+    {
+      "claim": "PROGRESSO.md linha 10 (deploy) marcada feito com prova",
+      "source": "file:/Users/aureomanzano/Documents/duble/PROGRESSO.md",
+      "exit_code": 0
+    }
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/.gitignore",
+    "/Users/aureomanzano/Documents/duble/package.json",
+    "/Users/aureomanzano/Documents/duble/docs/decisions.md",
+    "/Users/aureomanzano/Documents/duble/docs/recon/site",
+    "/Users/aureomanzano/Documents/duble/PROGRESSO.md",
+    "/Users/aureomanzano/Documents/duble/lib/sync",
+    "/Users/aureomanzano/Documents/duble/lib/templates-data.ts",
+    "/Users/aureomanzano/Documents/duble/scripts/sync-arcads.ts",
+    "/Users/aureomanzano/Documents/duble/scripts/sync-arcads.sh",
+    "/Users/aureomanzano/Documents/duble/scripts/verify-parity.ts",
+    "/Users/aureomanzano/Documents/duble/ops",
+    "/Users/aureomanzano/Documents/duble/.refs/api/catalog.json",
+    "/Users/aureomanzano/Documents/duble/.refs/api/catalogo.20261219.json",
+    "/Users/aureomanzano/Documents/duble/public/videos"
+  ],
+  "commands_run": [
+    {
+      "cmd": "git status --short && git log --oneline main..HEAD",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git add .gitignore package.json docs/decisions.md docs/recon/site PROGRESSO.md lib/sync lib/templates-data.ts scripts/sync-arcads.ts scripts/sync-arcads.sh scripts/verify-parity.ts ops .refs/api/catalog.json .refs/api/catalogo.20261219.json public/videos",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git diff --cached --stat",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git rm --cached ops/sync/realrun-s9*.log (4 logs fora do stage)",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git commit -m 'feat(sync): sync invisível do catálogo Arcads (90 templates, mídia local, gate de paridade)'",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git checkout main && git merge --no-ff feat/sync-arcads",
+      "exit_code": 0
+    },
+    {
+      "cmd": "cp ops/sync/com.duble.sync.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u)",
+      "exit_code": 0
+    },
+    {
+      "cmd": "launchctl list | grep com.duble.sync",
+      "exit_code": 0
+    },
+    {
+      "cmd": "curl -s -o /dev/null -w %{http_code} https://duble-nu.vercel.app/",
+      "exit_code": 0
+    },
+    {
+      "cmd": "curl -s -o /dev/null -w %{http_code} https://duble-nu.vercel.app/templates",
+      "exit_code": 0
+    },
+    {
+      "cmd": "curl -s https://duble-nu.vercel.app/templates | grep -c sidewalk-try-on",
+      "exit_code": 0
+    },
+    {
+      "cmd": "curl -sI https://duble-nu.vercel.app/videos/49c490a8-4ab5-41e1-935d-8569ee828333.mp4",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python3 ~/.config/opencode/gt/verify.py ops/sync/report-15.json",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git ls-remote origin main",
+      "exit_code": 0
+    }
+  ],
+  "open_issues": [
+    "Commit da linha 10 do PROGRESSO.md ficou pendente (editado após o merge; uncommitted) — follow-up trivial: git add PROGRESSO.md && commit && push",
+    "Launchd nunca executou o job de verdade em produção (sem kickstart, conforme instruído); primeira execução agendada: 09h de amanhã"
+  ]
+}
