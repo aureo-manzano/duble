@@ -14,7 +14,6 @@ export default function ActorCard({ ator }: { ator: Ator }) {
           poster={ator.img}
           className="aspect-[0.5625/1] w-full object-cover"
         >
-          <source src="/templates/one-person-skit.mp4" type="video/mp4" />
         </video>
         <FavoritarButton atorId={ator.id} />
         {ator.premium && (

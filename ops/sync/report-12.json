@@ -1,0 +1,65 @@
+{
+  "agent": "coder",
+  "task": "S9 rodada real do sync (live, --reencode) + gate + build",
+  "status": "failed",
+  "confidence": 0.9,
+  "claims": [
+    {
+      "claim": "npx tsc --noEmit no estado do repo → exit 0",
+      "source": "cmd:npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "claim": "npx tsx scripts/sync-arcads.ts --dry-run (live) → exit 0, {categories:4,templates:90,firstSlug:reaction-compilation,lastSlug:sidewalk-try-on,allBeats:true}",
+      "source": "cmd:npx tsx scripts/sync-arcads.ts --dry-run",
+      "exit_code": 0
+    },
+    {
+      "claim": "Passada 1 (npm run sync): gate fail nos 3 slugs novos sem asset local (limite 40 downloads/exec); nada promovido",
+      "source": "cmd:npm run sync > ops/sync/realrun-s9.log 2>&1; echo EXIT=$?",
+      "exit_code": 1
+    },
+    {
+      "claim": "Passada 2 (npm run sync): gate PASSOU — os 3 slugs (bb51ae0e lifeguard-truth, b4d42c3b stranger-sample-test, 49c490a8 sidewalk-try-on) publicados em public/videos a partir do cache; 96 mp4 + 96 jpg = 192 arquivos; 90 meta.json no cache",
+      "source": "cmd:npm run sync > ops/sync/realrun-s9-pass2.log 2>&1; echo EXIT=$?; ls public/videos/*.mp4 | wc -l",
+      "exit_code": 1
+    },
+    {
+      "claim": "Passada 2 falhou NA PROMOÇÃO: 'tsc --noEmit falhou, restaurado do backup' — erro exato: components/templates/TemplatesCatalog.tsx(44,41) TS2345 e lib/templates-data.ts(396,5) TS2322, Type '\"Talking face\"' is not assignable to type 'CategoriaTemplate' (34 erros no total). Causa raiz: normalize.ts linha ~102 emite categoria: category.name (inglês upstream: 'Talking face'/'Street interview') e o union CategoriaTemplate em lib/types.ts só tem pt-BR ('Falando pra câmera'/'Entrevista de rua'). Reproduzido trocando staging no lib: 34 erros; restaurado: 0 erros.",
+      "source": "cmd:npx tsc --noEmit (com .arcads-cache/staging copiado para lib/templates-data.ts)",
+      "exit_code": 2
+    },
+    {
+      "claim": "npm run sync:verify no estado restaurado → exit 0, {ok:true,templates:78,categories:4,baseline:78,missing:[],failures:[]}",
+      "source": "cmd:npm run sync:verify",
+      "exit_code": 0
+    },
+    {
+      "claim": "lib/templates-data.ts e .refs/api/catalog.json NÃO foram atualizados para 90 (restaurados pelo rollback do sync): catalog tem 78 templates, lib tem 79 categorias-declarações; ficam em 90 só após corrigir o mapeamento de categoria pt-BR (código, fora do escopo S9)",
+      "source": "cmd:python3 -c \"import json;c=json.load(open('.refs/api/catalog.json'));print(sum(len(x['templates']) for x in c['categories']))\"",
+      "exit_code": 0
+    },
+    {
+      "claim": "du -sh public/videos .arcads-cache → 135M public/videos, 124M .arcads-cache",
+      "source": "cmd:du -sh public/videos .arcads-cache",
+      "exit_code": 0
+    }
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/ops/sync/realrun-s9.log",
+    "/Users/aureomanzano/Documents/duble/ops/sync/realrun-s9-pass2.log"
+  ],
+  "commands_run": [
+    {"cmd": "npx tsc --noEmit", "exit_code": 0},
+    {"cmd": "npx tsx scripts/sync-arcads.ts --dry-run", "exit_code": 0},
+    {"cmd": "npm run sync > ops/sync/realrun-s9.log 2>&1; echo EXIT=$?", "exit_code": 1},
+    {"cmd": "npm run sync > ops/sync/realrun-s9-pass2.log 2>&1; echo EXIT=$?", "exit_code": 1},
+    {"cmd": "npx tsc --noEmit (com staging no lib — reprodução do erro)", "exit_code": 2},
+    {"cmd": "npx tsc --noEmit (estado restaurado)", "exit_code": 0},
+    {"cmd": "npm run sync:verify", "exit_code": 0}
+  ],
+  "open_issues": [
+    "Bloqueador para promover 90 templates: mapeamento de categoria EN→PT falta em lib/sync/normalize.ts (categoria: category.name emite 'Talking face'/'Street interview'; CategoriaTemplate em lib/types.ts exige 'Falando pra câmera'/'Entrevista de rua'). 34 erros TS2322/TS2345. Mídia já está 100% sincronizada (90/90 cache, 192 arquivos em public/videos) — basta corrigir o código e rodar npm run sync mais uma vez.",
+    "npm run build não foi executado nesta rodada (gate final depende da promoção, que falhou)."
+  ]
+}

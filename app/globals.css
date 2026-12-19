@@ -24,22 +24,6 @@
 }
 
 @font-face {
-  font-family: "Sohne";
-  src: url("/fonts/TestSohne-Leicht-BF663d89cd4952e.otf") format("opentype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Sohne";
-  src: url("/fonts/TestSohne-Kraftig-BF663d89cd37e26.otf") format("opentype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Instrument Serif";
   src: url("/fonts/InstrumentSerif-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -109,7 +93,7 @@ body {
   }
 
   .font-display {
-    font-family: "Sohne", Inter, sans-serif;
+    font-family: Inter, sans-serif;
   }
 
   .glow {

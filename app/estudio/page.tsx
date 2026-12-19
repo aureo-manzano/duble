@@ -170,7 +170,7 @@ export default function EstudioPage() {
             />
             <textarea
               className="w-full min-h-[120px] py-2 px-3 rounded border border-line bg-black/30 text-text focus:outline-none focus:ring-1 focus:ring-accent"
-              placeholder="Roteiro completo (opcional — se vazio, o Mark escreve)…"
+              placeholder="Roteiro completo (opcional — se vazio, a Duda escreve)…"
               value={roteiro} onChange={(e) => setRoteiro(e.target.value)}
             />
           </div>
@@ -199,7 +199,7 @@ export default function EstudioPage() {
           </div>
           <div className="rounded-xl border border-accent p-5 bg-accent/5 text-accent/90 space-y-2">
             <div className="font-display font-semibold">Gerar vídeo</div>
-            <div className="text-sm">O Mark escreve o roteiro, locuta e monta o vídeo automaticamente.</div>
+            <div className="text-sm">A Duda escreve o roteiro, locuta e monta o vídeo automaticamente.</div>
           </div>
           <button
             onClick={gerarVideo}
