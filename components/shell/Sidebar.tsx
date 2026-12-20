@@ -120,11 +120,11 @@ function CreditosFooter() {
 export default function Sidebar() {
   const [aberto, setAberto] = useState(false);
 
-  // O Topbar dispara "duble:toggle-sidebar" no click do hambúrguer.
+  // O Topbar dispara "orkestrion:toggle-sidebar" no click do hambúrguer.
   useEffect(() => {
     const handler = () => setAberto((v) => !v);
-    window.addEventListener("duble:toggle-sidebar", handler);
-    return () => window.removeEventListener("duble:toggle-sidebar", handler);
+    window.addEventListener("orkestrion:toggle-sidebar", handler);
+    return () => window.removeEventListener("orkestrion:toggle-sidebar", handler);
   }, []);
 
   return (

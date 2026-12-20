@@ -2,14 +2,14 @@ import { Pool } from "pg";
 
 const url = process.env.DATABASE_URL;
 
-const g = globalThis as unknown as { dublePool?: Pool };
+const g = globalThis as unknown as { orkestrionPool?: Pool };
 
 export function getPool(): Pool | null {
-  if (g.dublePool) return g.dublePool;
+  if (g.orkestrionPool) return g.orkestrionPool;
   if (!url) return null;
   try {
     const p = new Pool({ connectionString: url });
-    g.dublePool = p;
+    g.orkestrionPool = p;
     return p;
   } catch {
     return null;

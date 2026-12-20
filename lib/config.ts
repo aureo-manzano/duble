@@ -1,5 +1,5 @@
 /**
- * Credenciais externas do Dublê.
+ * Credenciais externas do Orkestrion.
  *
  * Todas são opcionais. O app funciona em modo local (mock) sem nenhuma delas.
  * Quando você configurar as variáveis de ambiente no Vercel, os serviços reais

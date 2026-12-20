@@ -102,7 +102,7 @@ export async function renderVideo(opts: RenderOptions): Promise<RenderResult> {
   };
   const [W, H] = DIMS[aspect] ?? DIMS['9:16'];
   mkdirSync(outDir, { recursive: true });
-  const work = mkdtempSync(path.join(os.tmpdir(), `duble-render-`));
+  const work = mkdtempSync(path.join(os.tmpdir(), `orkestrion-render-`));
 
   try {
     // --- imagem do ator -----------------------------------------------

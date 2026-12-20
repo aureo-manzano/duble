@@ -1,4 +1,4 @@
--- Schema do Dublê. Aplicado por scripts/db.sh.
+-- Schema do Orkestrion. Aplicado por scripts/db.sh.
 -- ids uuid fixos quando o seed depende de idempotência (workspaces, products).
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
