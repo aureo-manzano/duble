@@ -625,9 +625,9 @@
   },
   {
     "slug": "street-walk-yap",
-    "nome": "Yap caminhando na rua",
+    "nome": "Papo na rua",
     "categoria": "Falando pra câmera",
-    "quandoUsar": "Um walk-and-talk com café na mão.",
+    "quandoUsar": "Um papo caminhando com café na mão.",
     "beats": [
       "Rua movimentada da cidade",
       "Conversa relaxed e simpática, como com um amigo",
@@ -641,7 +641,7 @@
   },
   {
     "slug": "car-yap",
-    "nome": "Yap no carro",
+    "nome": "Papo no carro",
     "categoria": "Falando pra câmera",
     "quandoUsar": "Uma conversa de carro animada e persuasiva.",
     "beats": [
@@ -657,7 +657,7 @@
   },
   {
     "slug": "closeup-yap",
-    "nome": "Yap de close",
+    "nome": "Papo de close",
     "categoria": "Falando pra câmera",
     "quandoUsar": "Ela fechou uma parceria com marca. Não é real.",
     "beats": [

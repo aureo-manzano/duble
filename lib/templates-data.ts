@@ -412,9 +412,9 @@ export const TEMPLATES: Template[] = [
   },
   {
     slug: "street-walk-yap",
-    nome: "Yap caminhando na rua",
+    nome: "Papo na rua",
     categoria: "Falando pra câmera",
-    quandoUsar: "Um walk-and-talk com café na mão.",
+    quandoUsar: "Um papo caminhando com café na mão.",
     beats: ["Rua movimentada da cidade","Conversa relaxed e simpática, como com um amigo","Um take na mão caminhando, sem cortes"],
     dur: 15,
     poster: "/videos/473e7118-fa04-46f1-ba6a-a2116ca15d7b.jpg",
@@ -422,7 +422,7 @@ export const TEMPLATES: Template[] = [
   },
   {
     slug: "car-yap",
-    nome: "Yap no carro",
+    nome: "Papo no carro",
     categoria: "Falando pra câmera",
     quandoUsar: "Uma conversa de carro animada e persuasiva.",
     beats: ["Bancos do carro estacionado com luz natural","Fala enérgica e persuasiva com muitos gestos","Um take selfie de baixo, sem cortes"],
@@ -432,7 +432,7 @@ export const TEMPLATES: Template[] = [
   },
   {
     slug: "closeup-yap",
-    nome: "Yap de close",
+    nome: "Papo de close",
     categoria: "Falando pra câmera",
     quandoUsar: "Ela fechou uma parceria com marca. Não é real.",
     beats: ["Garota na cama bate na câmera","Conta o contrato de influencer com joias","Acrescenta uma revelação no final"],
