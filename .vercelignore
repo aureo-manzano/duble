@@ -4,3 +4,5 @@
 docs/recon
 report.json
 PROGRESSO.md
+ops/sync
+scripts/sync-arcads.sh
