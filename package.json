@@ -10,10 +10,7 @@
     "db:stop": "bash scripts/db.sh stop",
     "db:reset": "bash scripts/db.sh reset",
     "seed": "tsx scripts/seed.ts",
-    "test:rls": "tsx scripts/test-rls.ts",
-    "sync": "tsx scripts/sync-arcads.ts --reencode",
-    "sync:dry": "tsx scripts/sync-arcads.ts --dry-run",
-    "sync:verify": "tsx scripts/verify-parity.ts"
+    "test:rls": "tsx scripts/test-rls.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

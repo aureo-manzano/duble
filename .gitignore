@@ -35,9 +35,3 @@ yarn-error.log*
 Thumbs.db
 .vercel
 .env*
-
-# Sync arcads (S8)
-.arcads-cache/
-ops/sync/state.json
-ops/sync/log.txt
-ops/sync/launchd.log
