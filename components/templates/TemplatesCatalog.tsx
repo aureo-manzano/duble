@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import TemplateCard from "@/components/home/TemplateCard";
 import { CATEGORIAS, TEMPLATES } from "@/lib/templates-data";
+import { COPY } from "@/lib/copy";
 import type { CategoriaTemplate } from "@/lib/types";
 
 const DURACOES = [
@@ -71,9 +72,10 @@ export default function TemplatesPageClient() {
       </div>
 
       {lista.length === 0 && (
-        <p className="mt-10 text-sm text-muted">
-          Nenhum template com esses filtros. Tente outra combinação.
-        </p>
+        <div className="mt-10">
+          <p className="text-sm text-text">{COPY.emptyState.title}</p>
+          <p className="mt-1 text-sm text-muted">{COPY.emptyState.body}</p>
+        </div>
       )}
     </div>
   );
