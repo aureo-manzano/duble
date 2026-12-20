@@ -57,4 +57,8 @@ S9 julgado ok (test-engineer, 2026-12-19)
 
 ## Rebrand Dublê → Orkestrion (branch feat/rebrand-orkestrion)
 
+| # | Subtarefa | Status | Prova |
+|---|---|---|---|
+| 11 | Julgar rename + merge/push | feito | tsc --noEmit exit 0; npm run build exit 0; git grep Dublê\|Duble → 0 ocorrências (exit 1); git grep Orkestrion presente (5 hits em page.tsx/Sidebar/Footer); main..branch = 1 commit (ed519bb); rev-list branch..main = 0; diff --stat = 14 arquivos (esperados + PROGRESSO.md); merge --no-ff → a1e8e6e sem conflito; push origin main 129c9f8..a1e8e6e exit 0; ls-remote origin main == HEAD local == a1e8e6e. report-18.json |
+
 Nota (2026-12-19, coder): rename completo da marca Dublê/Duble → Orkestrion no código/UI/docs correntes (branch feat/rebrand-orkestrion a partir da main). Trocados: nome do produto nas páginas (app/plugin), eventos de sidebar (duble:toggle-sidebar → orkestrion:toggle-sidebar), pool global (dublePool → orkestrionPool), endpoint MCP exibido (app.duble.ai/mcp → app.orkestrion.com/mcp), watermark @duble → @orkestrion, package.json name → orkestrion, comentários/marca em lib, scripts e docs (decisions.md, ADR 0001 — sem mudar datas nem sentido histórico). Não tocado: paths (Documents/duble), role do banco duble_user, db duble, docs/recon/FIDELIDADE.md (recon histórico do site original), .refs, report.json raiz, scripts/pipeline-demo.ts, tsconfig.tsbuildinfo.
