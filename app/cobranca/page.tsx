@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 export default function CobrancaPage() {
   const [saldo, setSaldo] = useState(0);
   const [plano, setPlano] = useState("free");
+  const [aviso, setAviso] = useState("");
 
   useEffect(() => {
     let mounted = true;
@@ -18,8 +19,8 @@ export default function CobrancaPage() {
   const topup = async () => {
     const r = await fetch("/api/credits/topup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pack: 10 }) });
     const d = await r.json();
+    if (!r.ok) { setAviso(d.error || "Compra indisponível."); return; }
     setSaldo(d.credits);
-    alert("Créditos adicionados: " + d.credits);
   };
 
   return (
@@ -36,7 +37,8 @@ export default function CobrancaPage() {
         </div>
         <div className="rounded-xl border border-accent p-6 bg-accent/5">
           <div className="text-xs text-muted uppercase tracking-wider text-accent">Top-up</div>
-          <button onClick={topup} className="mt-3 w-full btn-accent py-2 rounded-md text-sm">Adicionar 10 créditos</button>
+          <button onClick={topup} className="mt-3 w-full btn-accent py-2 rounded-md text-sm">Comprar créditos</button>
+          {aviso && <p className="mt-2 text-xs text-muted">{aviso}</p>}
         </div>
       </div>
       <div className="rounded-xl border border-line p-6 bg-surface space-y-3">

@@ -8,6 +8,10 @@ import { credit } from "@/lib/workspace";
 import { resolveWsId } from "@/lib/resolveWs";
 
 export async function POST(req: Request) {
+  // Compra real ainda não ligada: sem pagamento não há crédito.
+  if (process.env.CREDITS_TOPUP_ENABLED !== "1") {
+    return NextResponse.json({ error: "Compra de créditos em breve." }, { status: 503 });
+  }
   try {
     // Idempotency-Key: aceita e ecoa; sem store de resultado (single-process local).
     const idemKey = req.headers.get("idempotency-key");
