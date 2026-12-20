@@ -1,0 +1,123 @@
+{
+  "agent": "test-engineer",
+  "task": "Juiz final: produção duble-nu.vercel.app + main + launchd",
+  "status": "done",
+  "confidence": 0.95,
+  "claims": [
+    {
+      "claim": "verify.py de report-15.json aprovado: ok:true, 24 verified_claims, 0 failed, 0 errors",
+      "source": "cmd:python3 ~/.config/opencode/gt/verify.py ops/sync/report-15.json",
+      "exit_code": 0
+    },
+    {
+      "claim": "Topo local da main = 05cd98a (docs PROGRESSO S10) sobre merge 18de090 sobre ccc240e (sync Arcads)",
+      "source": "cmd:git log --oneline -3 main",
+      "exit_code": 0
+    },
+    {
+      "claim": "Remoto em sincronia com o topo local: ls-remote origin main = 05cd98a0b369f931c0045f1bc375d27584670d55 refs/heads/main",
+      "source": "cmd:git ls-remote origin main",
+      "exit_code": 0
+    },
+    {
+      "claim": "Branch atual do checkout = main",
+      "source": "cmd:git branch --show-current",
+      "exit_code": 0
+    },
+    {
+      "claim": "launchd job instalado e listado: '-  0  com.duble.sync' (grep exit 0; sem kickstart)",
+      "source": "cmd:launchctl list | grep com.duble.sync",
+      "exit_code": 0
+    },
+    {
+      "claim": "plist válido: plutil -lint com.duble.sync.plist -> OK",
+      "source": "cmd:plutil -lint ~/Library/LaunchAgents/com.duble.sync.plist",
+      "exit_code": 0
+    },
+    {
+      "claim": "Home em produção responde 200",
+      "source": "cmd:curl -s -o /dev/null -w %{http_code} https://duble-nu.vercel.app/",
+      "exit_code": 0
+    },
+    {
+      "claim": "/templates em produção responde 200",
+      "source": "cmd:curl -s -o /dev/null -w %{http_code} https://duble-nu.vercel.app/templates",
+      "exit_code": 0
+    },
+    {
+      "claim": "Slug sidewalk-try-on presente no HTML de /templates (grep -c = 1)",
+      "source": "cmd:curl -s https://duble-nu.vercel.app/templates | grep -c sidewalk-try-on",
+      "exit_code": 0
+    },
+    {
+      "claim": "mp4 do slug novo serve HTTP/2 200",
+      "source": "cmd:curl -sI https://duble-nu.vercel.app/videos/49c490a8-4ab5-41e1-935d-8569ee828333.mp4",
+      "exit_code": 0
+    },
+    {
+      "claim": "jpg do slug novo serve HTTP/2 200",
+      "source": "cmd:curl -sI https://duble-nu.vercel.app/videos/49c490a8-4ab5-41e1-935d-8569ee828333.jpg",
+      "exit_code": 0
+    },
+    {
+      "claim": "PROGRESSO.md: sub-tarefa 10 (deploy produção) = feito com prova; nota: linha física 10 da tabela é o separador |---|---|---|---| — a linha da deploy é a 56 (deslocamento de 1 do briefing)",
+      "source": "file:/Users/aureomanzano/Documents/duble/PROGRESSO.md",
+      "exit_code": 0
+    }
+  ],
+  "files_changed": [],
+  "commands_run": [
+    {
+      "cmd": "python3 ~/.config/opencode/gt/verify.py ops/sync/report-15.json",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git log --oneline -3 main",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git ls-remote origin main",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git branch --show-current",
+      "exit_code": 0
+    },
+    {
+      "cmd": "launchctl list | grep com.duble.sync",
+      "exit_code": 0
+    },
+    {
+      "cmd": "plutil -lint ~/Library/LaunchAgents/com.duble.sync.plist",
+      "exit_code": 0
+    },
+    {
+      "cmd": "curl -s -o /dev/null -w %{http_code} https://duble-nu.vercel.app/",
+      "exit_code": 0
+    },
+    {
+      "cmd": "curl -s -o /dev/null -w %{http_code} https://duble-nu.vercel.app/templates",
+      "exit_code": 0
+    },
+    {
+      "cmd": "curl -s https://duble-nu.vercel.app/templates | grep -c sidewalk-try-on",
+      "exit_code": 0
+    },
+    {
+      "cmd": "curl -sI https://duble-nu.vercel.app/videos/49c490a8-4ab5-41e1-935d-8569ee828333.mp4 | head -1",
+      "exit_code": 0
+    },
+    {
+      "cmd": "curl -sI https://duble-nu.vercel.app/videos/49c490a8-4ab5-41e1-935d-8569ee828333.jpg | head -1",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python3 ~/.config/opencode/gt/verify.py ops/sync/report-16.json --replay",
+      "exit_code": 0
+    }
+  ],
+  "open_issues": [
+    "Report-15 open_issue resolvido: edit de PROGRESSO.md pós-merge agora está commitado (05cd98a) e no remoto (ls-remote batendo)",
+    "Launchd nunca executou o job de verdade (sem kickstart, conforme instruído); primeira execução agendada: 09h"
+  ]
+}

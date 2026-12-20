@@ -1,0 +1,6 @@
+npm notice run duble@0.1.0 sync
+npm notice run tsx scripts/sync-arcads.ts --reencode
+tsc --noEmit falhou, restaurado do backup: Command failed: npx tsc --noEmit
+npm notice run duble@0.1.0 npx
+npm notice run 'tsc' --noEmit
+

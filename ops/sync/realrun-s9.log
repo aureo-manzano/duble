@@ -1,0 +1,10 @@
+npm notice run duble@0.1.0 sync
+npm notice run tsx scripts/sync-arcads.ts --reencode
+gate: public/videos/bb51ae0e-c06f-43f1-b4e7-45602dbc7c1b.jpg não existe
+gate: public/videos/bb51ae0e-c06f-43f1-b4e7-45602dbc7c1b.mp4 não existe
+gate: public/videos/b4d42c3b-b987-4626-a4b2-f501ea5230b3.jpg não existe
+gate: public/videos/b4d42c3b-b987-4626-a4b2-f501ea5230b3.mp4 não existe
+gate: public/videos/49c490a8-4ab5-41e1-935d-8569ee828333.jpg não existe
+gate: public/videos/49c490a8-4ab5-41e1-935d-8569ee828333.mp4 não existe
+gate: media falhou para 3 slug(s)
+{"gate":"fail","staging":"/Users/aureomanzano/Documents/duble/.arcads-cache/staging","templates":90}

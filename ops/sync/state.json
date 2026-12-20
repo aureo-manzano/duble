@@ -1,0 +1,17 @@
+{
+  "lastRun": "2026-12-20T15:18:53.859Z",
+  "lastStats": {
+    "runAt": "2026-12-20T15:18:53.858Z",
+    "dryRun": false,
+    "sources": [
+      {
+        "source": "arcads",
+        "count": 90
+      }
+    ],
+    "merged": 90,
+    "baseline": 0,
+    "gateOk": true,
+    "durationMs": 1964
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "agent": "test-engineer",
+  "task": "S11 julgar rename + merge",
+  "status": "done",
+  "confidence": 0.95,
+  "claims": [
+    {
+      "claim": "tsc --noEmit passa sem erros",
+      "source": "cmd:npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "claim": "npm run build passa (Next build completo, todas rotas geradas)",
+      "source": "cmd:npm run build",
+      "exit_code": 0
+    },
+    {
+      "claim": "0 ocorrências de Dublê|Duble nos paths auditados (app components lib scripts package.json docs/adr docs/decisions.md docs/recon app/plugin)",
+      "source": "cmd:git grep -nE \"Dublê|Duble\" -- app components lib scripts package.json docs/adr docs/decisions.md docs/recon app/plugin",
+      "exit_code": 1
+    },
+    {
+      "claim": "Marca Orkestrion presente (5 hits em app/plugin/page.tsx, components/shell/Footer.tsx, components/shell/Sidebar.tsx)",
+      "source": "cmd:git grep -nE \"Orkestrion\" -- app/plugin lib/render.ts components/shell package.json",
+      "exit_code": 0
+    },
+    {
+      "claim": "Branch tem exatamente 1 commit além de main (ed519bb) e main não divergiu após fetch (rev-list = 0)",
+      "source": "cmd:git fetch origin && git log --oneline main..feat/rebrand-orkestrion && git rev-list --count feat/rebrand-orkestrion..main",
+      "exit_code": 0
+    },
+    {
+      "claim": "diff main..feat/rebrand-orkestrion = exatamente 14 arquivos (13 do rename + PROGRESSO.md), 31 inserções / 27 remoções",
+      "source": "cmd:git diff main..feat/rebrand-orkestrion --stat",
+      "exit_code": 0
+    },
+    {
+      "claim": "Merge --no-ff feito sem conflito → a1e8e6e; push origin main 129c9f8..a1e8e6e ok (ed519bb é ancestro de origin/main)",
+      "source": "cmd:git merge-base --is-ancestor ed519bb origin/main && git rev-parse origin/main",
+      "exit_code": 0
+    },
+    {
+      "claim": "ls-remote origin main == HEAD local == a1e8e6e95dcd7b1099335e00f187e09c5a6b654a",
+      "source": "cmd:git ls-remote origin main && git rev-parse HEAD",
+      "exit_code": 0
+    },
+    {
+      "claim": "PROGRESSO.md linha S11 adicionada na seção Rebrand; commit f6e3478 'chore: PROGRESSO S11 juiz ok' está em origin/main (push ok)",
+      "source": "cmd:git log --oneline -3 origin/main",
+      "exit_code": 0
+    }
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/PROGRESSO.md",
+    "/Users/aureomanzano/Documents/duble/ops/sync/report-18.json"
+  ],
+  "commands_run": [
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "cmd": "npm run build",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git grep -nE \"Dublê|Duble\" -- app components lib scripts package.json docs/adr docs/decisions.md docs/recon app/plugin",
+      "exit_code": 1
+    },
+    {
+      "cmd": "git grep -nE \"Orkestrion\" -- app/plugin lib/render.ts components/shell package.json",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git fetch origin && git log --oneline main..feat/rebrand-orkestrion && git rev-list --count feat/rebrand-orkestrion..main",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git diff main..feat/rebrand-orkestrion --stat",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git merge-base --is-ancestor ed519bb origin/main && git rev-parse origin/main",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git ls-remote origin main && git rev-parse HEAD",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git log --oneline -3 origin/main",
+      "exit_code": 0
+    }
+  ],
+  "open_issues": [
+    "Working tree sujo pré-existente no repo (report.json, scripts/pipeline-demo.ts, tsconfig.tsbuildinfo modificados; logs e ops/sync/* untracked) — não tocado pelo juiz, sobreviveu ao checkout pois não conflita com o merge."
+  ]
+}

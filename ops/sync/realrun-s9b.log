@@ -1,0 +1,3 @@
+npm notice run duble@0.1.0 sync
+npm notice run tsx scripts/sync-arcads.ts --reencode
+{"templates":90,"promoted":true,"media":{"downloaded":0,"fromCache":0,"skipped":90,"failed":0},"gate":"pass"}
