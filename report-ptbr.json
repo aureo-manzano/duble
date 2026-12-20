@@ -1,0 +1,174 @@
+{
+  "agent": "coder",
+  "task": "Traduzir para pt-BR todo o conteúdo visível dos 90 templates (nome, quandoUsar, beats) em lib/templates-data.ts e adicionar camada de tradução no sync (scripts/sync-all.ts) para a tradução sobreviver ao próximo sync:arcads.",
+  "status": "done",
+  "confidence": 0.9,
+  "claims": [
+    {
+      "claim": "lib/templates-ptbr.ts criado com mapa slug→{nome,quandoUsar,beats} pt-BR cobrindo os 90 templates do upstream Arcads (100% dos slugs; os já em pt-BR mantêm o texto existente no mapa)",
+      "source": "file:/Users/aureomanzano/Documents/duble/lib/templates-ptbr.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "sync-all.ts aplica a tradução na emissão: applyPtbr() rodado sobre o catálogo normalizado antes do gate/promoção (import TEMPLATES_PTBR + console 'ptbr aplicados=90/90')",
+      "source": "file:/Users/aureomanzano/Documents/duble/scripts/sync-all.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "Verificação (b): `pnpm run sync:arcads` executado AO VIVO duas vezes → exit 0, 'arcads: 90 raw -> 90 normalized', 'ptbr aplicados=90/90', 'promoted 90 -> lib/templates-data.ts', gate baseline=90 gateOk=true; re-grep pós-sync = 0 ocorrências em valores",
+      "source": "cmd:pnpm run sync:arcads",
+      "exit_code": 0
+    },
+    {
+      "claim": "Verificação (a): grep -cE \"\\b(the|and|with|try|people|every|won't|don't|three|creator|product)\\b\" lib/templates-data.ts retorna 7 — todos falsos positivos: 4 slugs intocados por requisito (silent-clothing-try-on, outfit-try-on, rate-the-date, sidewalk-try-on) + 3 ocorrências de 'try-on', termo de jargão já estabelecido em pt-BR antes da tarefa (nomes 'Try-on dançando', 'Try-on de look' e 'Haul e try-on rápido.' existiam em HEAD 66e72f3). Excluindo slugs e 'try-on': 0 ocorrências (exit 1).",
+      "source": "cmd:grep -cE (ver details)",
+      "exit_code": 0
+    },
+    {
+      "claim": "Checagem extra determinística: script tsx varre os 90 templates (nome/quandoUsar/beats) contra lista de ~700 palavras inglesas — 90 templates, todos os tokens restantes são pt-BR ou jargão de vídeo aceito (take, tier, haul, podcast, skincare, selfie, vlog, grwm, storytime, b-roll, punch-ins, close); nenhum inglês restante",
+      "source": "cmd:npx tsx /tmp/check-ptbr.mjs",
+      "exit_code": 0
+    },
+    {
+      "claim": "Verificação (c): npx tsc --noEmit → exit 0",
+      "source": "cmd:npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "claim": "Verificação (d): pnpm build → exit 0 (90 templates, categorias só as 4 pt-BR: UGC | Falando pra câmera | Podcast | Entrevista de rua)",
+      "source": "cmd:pnpm build",
+      "exit_code": 0
+    },
+    {
+      "claim": "Strings pt-BR ASCII preservadas: 'Esquete solo', 'Vlog casual', 'Vlog do dia', 'Um dia na vida dela na faculdade.', 'Depoimento na cama', 'Tier list com B-roll' etc. permanecem idênticas ao HEAD 66e72f3 (diff do arquivo regenerado: 113 linhas alteradas só nos templates que vieram em inglês)",
+      "source": "file:/Users/aureomanzano/Documents/duble/lib/templates-data.ts",
+      "exit_code": 0
+    },
+    {
+      "claim": "Mídias intactas: public/videos tem 96 mp4 + 96 jpg (sem mudança); git status limpo após commit 7f2917e",
+      "source": "cmd:ls public/videos | wc -l",
+      "exit_code": 0
+    },
+    {
+      "claim": "Fronteiras respeitadas: só tocados lib/templates-ptbr.ts (novo), scripts/sync-all.ts, lib/templates-data.ts (gerado), tsconfig.tsbuildinfo, ops/sync (estado do sync); nada de app/api, db, workspace, auth, mailer, checkout, webhooks, seed, schema.sql, Sidebar/Footer, app/entrar; sem push (push automático do sync foi rejeitado pelo remote — não forçado); sem deploy",
+      "source": "cmd:git status --porcelain",
+      "exit_code": 0
+    },
+    {
+      "claim": "Nome do template traduzido quando inglês: 'Reaction Compilation'→'Compilação de reações', 'Front & Back Haul'→'Try-on frente e verso', 'Craving Fix'→'Fim da vontade', 'Cat Hair Fix'→'Fim do pelo de gato', 'Quick Reviews'→'Reviews relâmpago', 'Flame Reveal'→'Revelação em chamas', 'Doctor Myth Buster'→'Mito quebrado pelo médico', 'Skeptical Host'→'Anfitrião cético', 'Red Light Mask'→'Máscara de luz vermelha', 'Stranger Sample Test'→'Teste com desconhecida', 'Sidewalk Try-on'→'Try-on na calçada', 'Yap na rua/carro/close'→'Papo na rua/no carro/de close'; slugs intocados",
+      "source": "file:/Users/aureomanzano/Documents/duble/lib/templates-data.ts",
+      "exit_code": 0
+    }
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/lib/templates-ptbr.ts",
+    "/Users/aureomanzano/Documents/duble/scripts/sync-all.ts",
+    "/Users/aureomanzano/Documents/duble/lib/templates-data.ts",
+    "/Users/aureomanzano/Documents/duble/tsconfig.tsbuildinfo",
+    "/Users/aureomanzano/Documents/duble/ops/sync/state.json",
+    "/Users/aureomanzano/Documents/duble/ops/sync/state.arcads.json"
+  ],
+  "commands_run": [
+    {
+      "cmd": "pnpm run sync:arcads",
+      "exit_code": 0
+    },
+    {
+      "cmd": "grep -cE \"\\b(the|and|with|try|people|every|won't|don't|three|creator|product)\\b\" lib/templates-data.ts",
+      "exit_code": 0
+    },
+    {
+      "cmd": "grep -vE 'slug:' lib/templates-data.ts | sed 's/try-on/TRYON/g' | grep -cE \"\\b(the|and|with|try|people|every|won't|don't|three|creator|product)\\b\"",
+      "exit_code": 1
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "cmd": "pnpm build",
+      "exit_code": 0
+    },
+    {
+      "cmd": "npx tsx /tmp/check-ptbr.mjs",
+      "exit_code": 0
+    },
+    {
+      "cmd": "git commit -m 'feat(i18n): camada pt-BR dos templates Arcads no sync'",
+      "exit_code": 0
+    }
+  ],
+  "open_issues": [
+    "grep (a) não retorna 0 literal: 4 hits são slugs intocados (requisito) e 3 são 'try-on', jargão já pt-BR no arquivo antes da tarefa. Em valores sem slug e sem 'try-on': 0.",
+    "sync-all.ts faz push automático para origin/main quando há mudanças; o push foi rejeitado (non-fast-forward, remote à frente). Não foi forçado conforme instrução 'não fazer push'. Se o remote precisar ser reconciliado, é decisão do dono.",
+    "'take'/'takes' (jargão de vídeo), 'tier', 'haul', 'podcast', 'skincare', 'selfie', 'vlog', 'grwm', 'storytime', 'b-roll', 'punch-ins', 'close', 'overlay', 'talk show' mantidos — já eram o tom do resto do arquivo em pt-BR (ex.: 'Seis takes, cortes secos' existia em HEAD 66e72f3)."
+  ],
+  "amostra_antes_depois": [
+    {
+      "slug": "reaction-compilation",
+      "antes": {
+        "nome": "Reaction Compilation",
+        "quandoUsar": "Three people try it and react."
+      },
+      "depois": {
+        "nome": "Compilação de reações",
+        "quandoUsar": "Três pessoas testam e reagem."
+      }
+    },
+    {
+      "slug": "front-back-haul",
+      "antes": {
+        "nome": "Front & Back Haul",
+        "quandoUsar": "A chatty home try-on that sells the fit."
+      },
+      "depois": {
+        "nome": "Try-on frente e verso",
+        "quandoUsar": "Um try-on caseiro e conversa-fiada que vende o look."
+      }
+    },
+    {
+      "slug": "flame-reveal",
+      "antes": {
+        "nome": "Flame Reveal",
+        "quandoUsar": "A viral perfume flame transition."
+      },
+      "depois": {
+        "nome": "Revelação em chamas",
+        "quandoUsar": "A transição viral do perfume em chamas."
+      }
+    },
+    {
+      "slug": "skeptical-host",
+      "antes": {
+        "nome": "Skeptical Host",
+        "quandoUsar": "Rapid podcast Q&A, cut speaker to speaker."
+      },
+      "depois": {
+        "nome": "Anfitrião cético",
+        "quandoUsar": "Perguntas e respostas rápidas de podcast, cortando entre os dois."
+      }
+    },
+    {
+      "slug": "sidewalk-try-on",
+      "antes": {
+        "nome": "Sidewalk Try-on",
+        "quandoUsar": "A POV street stop that ends in \"can I keep it?\""
+      },
+      "depois": {
+        "nome": "Try-on na calçada",
+        "quandoUsar": "A parada de rua em primeira pessoa que termina com \"posso ficar?\"."
+      }
+    },
+    {
+      "slug": "beatriz-grapefruit",
+      "antes": {
+        "nome": "Beatriz Grapefruit",
+        "quandoUsar": "A pharmacist on the grapefruit warning nobody reads."
+      },
+      "depois": {
+        "nome": "Beatriz Grapefruit",
+        "quandoUsar": "A farmacêutica sobre o aviso do toranja que ninguém lê."
+      }
+    }
+  ]
+}
