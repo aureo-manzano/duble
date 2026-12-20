@@ -1,13 +1,13 @@
 [
   {
     "slug": "reaction-compilation",
-    "nome": "Reaction Compilation",
+    "nome": "Compilação de reações",
     "categoria": "UGC",
-    "quandoUsar": "Three people try it and react.",
+    "quandoUsar": "Três pessoas testam e reagem.",
     "beats": [
-      "Three creators each try the product on camera",
-      "Quick, honest first-reaction lines",
-      "It ends on a verdict with the product held up"
+      "Três criadores testam o produto, cada um na câmera",
+      "Frases curtas de primeira reação, rápidas e honestas",
+      "Fecha com um veredito e o produto erguido"
     ],
     "novo": true,
     "dur": 11,
@@ -81,13 +81,13 @@
   },
   {
     "slug": "front-back-haul",
-    "nome": "Front & Back Haul",
+    "nome": "Try-on frente e verso",
     "categoria": "UGC",
-    "quandoUsar": "A chatty home try-on that sells the fit.",
+    "quandoUsar": "Um try-on caseiro e conversa-fiada que vende o look.",
     "beats": [
-      "A full-body shot from one fixed phone camera",
-      "She points out the details she loves",
-      "Mic-in-hand creator chat, no music"
+      "Plano corpo inteiro com celular fixo numa câmera só",
+      "Ela aponta os detalhes de que gostou",
+      "Criadora falando com microfone na mão, sem música"
     ],
     "novo": true,
     "dur": 20,
@@ -97,13 +97,13 @@
   },
   {
     "slug": "craving-fix",
-    "nome": "Craving Fix",
+    "nome": "Fim da vontade",
     "categoria": "UGC",
-    "quandoUsar": "Quitting carbs won't stop overeating.",
+    "quandoUsar": "Cortar carboidrato não segura a compulsão.",
     "beats": [
-      "A girl calls out the \"quit carbs\" advice",
-      "She says cravings were the real problem",
-      "She shows the packet she takes before meals"
+      "Ela questiona o conselho de \"cortar carboidrato\"",
+      "Diz que o vilão real era o desejo por comida",
+      "Mostra o sachê que toma antes das refeições"
     ],
     "novo": true,
     "dur": 23,
@@ -113,13 +113,13 @@
   },
   {
     "slug": "cat-hair-fix",
-    "nome": "Cat Hair Fix",
+    "nome": "Fim do pelo de gato",
     "categoria": "UGC",
-    "quandoUsar": "The cat fur hack every owner needs.",
+    "quandoUsar": "O truque do pelo de gato que todo tutor precisa.",
     "beats": [
-      "She loves her kitten but hates the fur",
-      "A few scrapes pull the fur off the scratcher",
-      "\"If you have a cat, you need this\""
+      "Ela ama o gatinho, mas odeia o pelo espalhado",
+      "Com alguns golpes, o pelo sai do arranhador",
+      "\"Se você tem gato, precisa disso\""
     ],
     "novo": true,
     "dur": 15,
@@ -145,13 +145,13 @@
   },
   {
     "slug": "quick-reviews",
-    "nome": "Quick Reviews",
+    "nome": "Reviews relâmpago",
     "categoria": "UGC",
-    "quandoUsar": "Three rapid reviews, then the full demo.",
+    "quandoUsar": "Três reviews rápidos e depois a demo completa.",
     "beats": [
-      "Three creators each give a quick 2-second reaction",
-      "A fourth explains the problem and reveals the product",
-      "Close-up B-roll shows how she uses it"
+      "Três criadores dão uma reação de 2 segundos cada",
+      "Um quarto explica o problema e revela o produto",
+      "B-roll em close mostra como ela usa"
     ],
     "novo": true,
     "dur": 21,
@@ -193,13 +193,13 @@
   },
   {
     "slug": "flame-reveal",
-    "nome": "Flame Reveal",
+    "nome": "Revelação em chamas",
     "categoria": "UGC",
-    "quandoUsar": "A viral perfume flame transition.",
+    "quandoUsar": "A transição viral do perfume em chamas.",
     "beats": [
-      "Cozy at-home look",
-      "One spray, one fireball",
-      "Full glam reveal"
+      "Look aconchegante de casa",
+      "Uma borrifada, uma bola de fogo",
+      "Revelação glamorosa completa"
     ],
     "novo": true,
     "dur": 8,
@@ -577,13 +577,13 @@
   },
   {
     "slug": "doctor-myth-buster",
-    "nome": "Doctor Myth Buster",
+    "nome": "Mito quebrado pelo médico",
     "categoria": "UGC",
-    "quandoUsar": "An expert busts a myth in 18 seconds.",
+    "quandoUsar": "Um especialista quebra um mito em 18 segundos.",
     "beats": [
-      "A locked phone shot at a desk, with punch-ins",
-      "Quick B-roll inserts back up his explanation",
-      "Five shots with hard cuts"
+      "Celular fixo na mesa com punch-ins",
+      "B-roll rápido reforça a explicação dele",
+      "Cinco takes com cortes secos"
     ],
     "novo": true,
     "dur": 18,
@@ -691,11 +691,11 @@
     "slug": "storytime",
     "nome": "Storytime",
     "categoria": "Falando pra câmera",
-    "quandoUsar": "She got catfished by her ex's dad.",
+    "quandoUsar": "Ela levou catfish do pai do ex.",
     "beats": [
-      "A girl sips coffee and tells a story to camera",
-      "Her ex's dad catfished her on a dating app",
-      "He showed up with a ring, and her ex has no idea"
+      "Ela bebe café e conta a história pra câmera",
+      "O pai do ex deu nela num app de namoro",
+      "Ele apareceu com um anel, e o ex não faz ideia"
     ],
     "novo": true,
     "dur": 15,
@@ -835,7 +835,7 @@
     "slug": "grandma-advice",
     "nome": "Conselho da avó",
     "categoria": "Falando pra câmera",
-    "quandoUsar": "O melhor conselho que a avó ever deu.",
+    "quandoUsar": "O melhor conselho que a avó já deu.",
     "beats": [
       "Selfie numa terraço ensolarado de verão",
       "Entra na voz da avó para dar o conselho",
@@ -945,13 +945,13 @@
   },
   {
     "slug": "skeptical-host",
-    "nome": "Skeptical Host",
+    "nome": "Anfitrião cético",
     "categoria": "Podcast",
-    "quandoUsar": "Rapid podcast Q&A, cut speaker to speaker.",
+    "quandoUsar": "Perguntas e respostas rápidas de podcast, cortando entre os dois.",
     "beats": [
-      "The host asks a bold question",
-      "The guest answers while the host pushes back",
-      "It ends on a punchy mic-drop line"
+      "O anfitrião joga uma pergunta ousada",
+      "O convidado responde enquanto o anfitrião contra-argumenta",
+      "Fecha com uma frase de efeito que cala todo mundo"
     ],
     "novo": true,
     "dur": 25,
@@ -1123,11 +1123,11 @@
     "slug": "beatriz-grapefruit",
     "nome": "Beatriz Grapefruit",
     "categoria": "Podcast",
-    "quandoUsar": "A pharmacist on the grapefruit warning nobody reads.",
+    "quandoUsar": "A farmacêutica sobre o aviso do toranja que ninguém lê.",
     "beats": [
-      "A video podcast, two cameras on her couch",
-      "Each thing she names cuts to a quick phone clip of it",
-      "Her voice runs unbroken, trimmed to the best parts"
+      "Podcast de vídeo, duas câmeras no sofá dela",
+      "Cada coisa que ela nomeia corta pra um take rápido de celular",
+      "A voz dela corre sem parar, cortado no melhor trecho"
     ],
     "novo": true,
     "dur": 20,
@@ -1169,13 +1169,13 @@
   },
   {
     "slug": "dane-nova-red-light-mask-redo",
-    "nome": "Red Light Mask",
+    "nome": "Máscara de luz vermelha",
     "categoria": "Podcast",
-    "quandoUsar": "A wellness influencer on the one trend he kept.",
+    "quandoUsar": "A influencer de bem-estar sobre a única tendência que ela manteve.",
     "beats": [
-      "A video podcast, one camera on him on the couch",
-      "Cold plunges, supplements, dawn runs: each a quick clip",
-      "Ends on your mask, worn while he answers emails"
+      "Podcast de vídeo, uma câmera nele no sofá",
+      "Banho gelado, suplementos, corrida ao amanhecer: cada um num take rápido",
+      "Fecha com sua máscara, vestida enquanto ele responde e-mails"
     ],
     "novo": true,
     "dur": 18,
@@ -1189,7 +1189,7 @@
     "categoria": "Podcast",
     "quandoUsar": "Um manuseador de bagagem sobre por que as malas nunca se perdem.",
     "beats": [
-      "Podcast de vídeo, uma câmera em três quartos de vista",
+      "Podcast de vídeo, uma câmera nele em três quartos de vista",
       "Cada coisa que ele nomeia corta pra um take rápido de celular",
       "Termina com o rastreador dele no bolso da bagagem"
     ],
@@ -1409,13 +1409,13 @@
   },
   {
     "slug": "stranger-sample-test",
-    "nome": "Stranger Sample Test",
+    "nome": "Teste com desconhecida",
     "categoria": "Entrevista de rua",
-    "quandoUsar": "A stranger gets stopped, tries it, and can't believe it.",
+    "quandoUsar": "Uma desconhecida é parada, testa e não acredita.",
     "beats": [
-      "An off-camera interviewer stops a stranger walking by",
-      "He's handed the product and tries it on the spot",
-      "Hearing the claim, he reacts with disbelief"
+      "Um entrevistador fora de câmera para uma desconhecida que passava",
+      "Ela recebe o produto e testa na hora",
+      "Ao ouvir a alegação, ela reage com incredulidade"
     ],
     "novo": true,
     "dur": 27,
@@ -1425,13 +1425,13 @@
   },
   {
     "slug": "sidewalk-try-on",
-    "nome": "Sidewalk Try-on",
+    "nome": "Try-on na calçada",
     "categoria": "Entrevista de rua",
-    "quandoUsar": "A POV street stop that ends in \"can I keep it?\"",
+    "quandoUsar": "A parada de rua em primeira pessoa que termina com \"posso ficar?\".",
     "beats": [
-      "An off-camera interviewer stops a stranger walking by",
-      "She's handed the product and tries it on the spot",
-      "She reacts and asks to keep it"
+      "Um entrevistador fora de câmera para uma desconhecida que passava",
+      "Ela recebe o produto e testa na hora",
+      "Ela reage e pede pra ficar com ele"
     ],
     "novo": true,
     "dur": 20,

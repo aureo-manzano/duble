@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-20T15:18:53.858Z",
+  "runAt": "2026-12-20T19:04:25.398Z",
   "dryRun": false,
   "sources": [
     {
@@ -8,7 +8,7 @@
     }
   ],
   "merged": 90,
-  "baseline": 0,
+  "baseline": 90,
   "gateOk": true,
-  "durationMs": 1964
+  "durationMs": 1588
 }
