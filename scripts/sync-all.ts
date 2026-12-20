@@ -19,6 +19,7 @@ import { normalizeAll, type NormalizedTemplate } from "../lib/sync/normalize";
 import { isCoolingDown, markCooldown, recordRun } from "../lib/sync/bypass";
 import { enabledSources } from "../lib/sync/sources/registry";
 import type { RawItem, Source } from "../lib/sync/sources/types";
+import { TEMPLATES_PTBR } from "../lib/templates-ptbr";
 import type { Template } from "../lib/types";
 
 const CATALOG_PATH = "lib/templates-data.ts";
@@ -49,6 +50,22 @@ async function latestBaseline(): Promise<string | null> {
 }
 function toTemplate(n: NormalizedTemplate): Template {
   return { slug: n.slug, nome: n.nome, categoria: n.categoria as Template["categoria"], quandoUsar: n.quandoUsar, beats: n.beats, novo: n.novo, dur: n.dur, poster: n.poster, video: n.video, ...(n.fonte ? { fonte: n.fonte } : {}) };
+}
+
+// Camada pt-BR: aplica o mapa slug→{nome,quandoUsar,beats} (lib/templates-ptbr.ts)
+// sobre o catálogo normalizado, para a tradução sobreviver ao próximo sync.
+function applyPtbr(items: Template[]): Template[] {
+  let hits = 0;
+  for (const t of items) {
+    const tr = TEMPLATES_PTBR[t.slug];
+    if (!tr) continue;
+    hits++;
+    t.nome = tr.nome;
+    t.quandoUsar = tr.quandoUsar;
+    t.beats = [...tr.beats];
+  }
+  console.log(`[sync-all] ptbr aplicados=${hits}/${items.length}`);
+  return items;
 }
 
 function dedupeBySlug(items: Template[]): Template[] {
@@ -101,7 +118,7 @@ async function main() {
     console.log(`[sync-all] ${source.id}: ${r.items.length} raw -> ${normalized.length} normalized`);
   }
 
-  const merged = dedupeBySlug(all);
+  const merged = dedupeBySlug(applyPtbr(all));
   console.log(`[sync-all] merged=${merged.length}`);
 
   // gate: nunca menos que 90% do baseline
