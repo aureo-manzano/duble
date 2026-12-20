@@ -1,26 +1,13 @@
 // scripts/worker.ts — worker de vídeo do Mac (loop infinito, 30s).
 // Rode: pnpm exec tsx scripts/worker.ts  (ou via LaunchAgent com.duble.worker)
 // Lê env de .env.worker (sobrescreve process.env); senão cai no .env.local (não sobrescreve).
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
+// "./env" DEVE ser o primeiro import: ESM avalia imports em ordem de declaração, então o env
+// é aplicado antes de lib/db.ts/lib/config.ts lerem process.env no top-level (BUG e4ff3f7:
+// imports estáticos de lib/* eram avaliados antes do loadEnv → DATABASE_URL undefined → pool null silencioso).
+import "./env";
 import { Pool } from "pg";
 import { claimNextVideo, requeueZumbis, uploadToBlob } from "../lib/worker-core";
 import { runPipeline } from "../lib/pipeline";
-
-const root = path.resolve(import.meta.dirname, "..");
-
-// .env.worker tem prioridade total; .env.local só preenche o que falta.
-function loadEnv(file: string, overwrite: boolean): void {
-  if (!existsSync(file)) return;
-  for (const line of readFileSync(file, "utf8").split("\n")) {
-    const m = line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/);
-    if (!m) continue;
-    const v = m[2].replace(/^["']|["']$/g, "");
-    if (overwrite || !(m[1] in process.env)) process.env[m[1]] = v;
-  }
-}
-loadEnv(path.join(root, ".env.worker"), true);
-loadEnv(path.join(root, ".env.local"), false);
 
 const INTERVALO_MS = 30_000;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -30,7 +17,10 @@ async function tick(pool: Pool): Promise<void> {
   if (requeued > 0) console.log(`worker: ${requeued} zumbi(s) requeued`);
 
   const id = await claimNextVideo();
-  if (!id) return;
+  if (!id) {
+    console.log(`worker: tick no-op (fila vazia, ${new Date().toISOString()})`);
+    return;
+  }
   console.log(`worker: claimed ${id}`);
   try {
     await runPipeline(id); // já avança estágios até 'ready' (ou marca 'failed' internamente)
@@ -49,8 +39,16 @@ async function tick(pool: Pool): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  console.log(`worker: up (intervalo ${INTERVALO_MS / 1000}s, blob=${Boolean(process.env.BLOB_READ_WRITE_TOKEN)})`);
+  const dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl) {
+    console.error("worker: pool null — DATABASE_URL ausente (.env.worker/.env.local); rodando sem banco");
+  }
+  // Neon (pooler) recusa conexão não-SSL do node-postgres; ssl na URL é ignorado pela lib.
+  const pool = new Pool({ connectionString: dbUrl, ssl: dbUrl ? { rejectUnauthorized: false } : undefined });
+  pool.on("error", (e) => console.error("worker: erro de pool —", e.message));
+  console.log(
+    `worker: up (intervalo ${INTERVALO_MS / 1000}s, db=${dbUrl ? dbUrl.replace(/:[^:@/]*@/, ":***@") : "SEM URL"}, blob=${Boolean(process.env.BLOB_READ_WRITE_TOKEN)})`,
+  );
   for (;;) {
     try {
       await tick(pool);

@@ -8,7 +8,11 @@ export function getPool(): Pool | null {
   if (g.orkestrionPool) return g.orkestrionPool;
   if (!url) return null;
   try {
-    const p = new Pool({ connectionString: url });
+    // Neon pooler exige SSL; node-postgres ignora sslmode na URL (e ssl na URL vira string).
+    const p = new Pool({
+      connectionString: url,
+      ssl: /neon\.tech/.test(url) ? { rejectUnauthorized: false } : undefined,
+    });
     g.orkestrionPool = p;
     return p;
   } catch {
@@ -44,7 +48,8 @@ export async function query<T = unknown>(
     } finally {
       c.release();
     }
-  } catch {
+  } catch (e) {
+    console.error(`db: query falhou — ${(e instanceof Error ? e.message : String(e)).slice(0, 400)}`);
     return { rows: [], rowCount: 0 };
   }
 }
