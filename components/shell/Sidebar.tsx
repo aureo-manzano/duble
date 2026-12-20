@@ -67,18 +67,35 @@ function Nav() {
           <ul className="space-y-0.5">
             {g.items.map((it) => (
               <li key={it.label}>
-                <Link
-                  href={it.href}
-                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-text/90 hover:bg-surface-2"
-                >
-                  <span aria-hidden>{it.icon}</span>
-                  <span className="truncate">{it.label}</span>
-                  {it.badge && (
-                    <span className="ml-auto rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                      {it.badge}
-                    </span>
-                  )}
-                </Link>
+                {it.href === "#" ? (
+                  <span
+                    aria-disabled="true"
+                    className="flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-text/40"
+                    title="Em breve"
+                  >
+                    <span aria-hidden>{it.icon}</span>
+                    <span className="truncate">{it.label}</span>
+                    <span className="ml-auto text-[10px] font-semibold uppercase tracking-wider text-muted">Em breve</span>
+                    {it.badge && (
+                      <span className="ml-auto rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                        {it.badge}
+                      </span>
+                    )}
+                  </span>
+                ) : (
+                  <Link
+                    href={it.href}
+                    className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-text/90 hover:bg-surface-2"
+                  >
+                    <span aria-hidden>{it.icon}</span>
+                    <span className="truncate">{it.label}</span>
+                    {it.badge && (
+                      <span className="ml-auto rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                        {it.badge}
+                      </span>
+                    )}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

@@ -1,6 +1,7 @@
 // Workspace efetivo + débito/crédito de créditos com ledger.
 import { getPool, query } from "./db";
 import { getDemoWorkspace } from "./auth";
+import { resolveWsId } from "./resolveWs";
 
 export type Ws = {
   workspace_id: string;
@@ -8,16 +9,23 @@ export type Ws = {
   plan: string;
 };
 
-/** Workspace do cookie ws (senão demo) com saldo/plan reais do banco. */
+/** Workspace do cookie ws com saldo/plan reais do banco.
+ *  Em produção sem sessão válida → erro "Não autenticado" (as rotas mapeiam p/ 401). */
 export async function getWs(): Promise<Ws> {
   const { workspace_id } = await getDemoWorkspace();
+  if (workspace_id === "ws_demo" && process.env.NODE_ENV === "production") {
+    throw new Error("Não autenticado");
+  }
+  // resolveWsId converte "ws_demo" (cookie sem uuid) no uuid demo; RLS exige uuid.
+  const wsId = await resolveWsId(workspace_id);
   const { rows } = await query<{ plan: string; credits_balance: number }>(
     `select plan, credits_balance from workspaces where id = $1`,
-    [workspace_id],
+    [wsId],
+    wsId,
   );
-  if (rows.length === 0) throw new Error(`Workspace não encontrado: ${workspace_id}`);
+  if (rows.length === 0) throw new Error(`Workspace não encontrado: ${wsId}`);
   return {
-    workspace_id,
+    workspace_id: wsId,
     credits: rows[0].credits_balance,
     plan: rows[0].plan,
   };
@@ -37,6 +45,7 @@ export async function debit(
   const pool = getPool(); if (!pool) throw new Error("Banco indisponível: configure DATABASE_URL"); const c = await pool.connect();
   try {
     await c.query("begin");
+    await c.query(`select set_config('app.workspace', $1, true)`, [wsId]);
     const { rows } = await c.query<{ plan: string; credits_balance: number }>(
       `select plan, credits_balance from workspaces where id = $1 for update`,
       [wsId],
@@ -73,6 +82,7 @@ export async function credit(
   const pool = getPool(); if (!pool) throw new Error("Banco indisponível: configure DATABASE_URL"); const c = await pool.connect();
   try {
     await c.query("begin");
+    await c.query(`select set_config('app.workspace', $1, true)`, [wsId]);
     const { rows } = await c.query<{ credits_balance: number }>(
       `select credits_balance from workspaces where id = $1 for update`,
       [wsId],

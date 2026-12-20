@@ -17,6 +17,12 @@ const PACKS: Record<number, { amountCents: number; name: string }> = {
 
 export async function POST(req: Request) {
   try {
+    // Compras desligadas até existir conta por usuário (ver /cobranca).
+    const checkoutOn =
+      process.env.CHECKOUT_ENABLED === "1" || process.env.NEXT_PUBLIC_CHECKOUT_ENABLED === "1";
+    if (!checkoutOn) {
+      return NextResponse.json({ error: "Compras em breve." }, { status: 503 });
+    }
     if (!process.env.STRIPE_SECRET_KEY) {
       return NextResponse.json({ error: "Pagamento não configurado. Defina STRIPE_SECRET_KEY." }, { status: 503 });
     }

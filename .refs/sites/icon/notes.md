@@ -1,0 +1,13 @@
+# icon
+- base: https://www.icon.com
+- title: The Agency | Icon
+- html_bytes: 1890262
+- next_rsc: True
+- chunk_count: 0
+- chunks: []
+- video_mp4_urls_in_html: 78
+- template_word_count: 21
+- api_hints: []
+- waf_hints: []
+- receita: RSC/Next chunks -> parse __next_f ou chunks para dados de template
+- bypass: html (tentar primeiro) / curl-imp se WAF

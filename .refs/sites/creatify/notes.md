@@ -1,0 +1,13 @@
+# creatify
+- base: https://creatify.ai
+- title: AI Ads That Win | Creatify Max, the AI Ad Agent
+- html_bytes: 227308
+- next_rsc: False
+- chunk_count: 0
+- chunks: []
+- video_mp4_urls_in_html: 7
+- template_word_count: 1
+- api_hints: []
+- waf_hints: []
+- receita: HTML estático ou JS-only; inspecionar chunks/API
+- bypass: html (tentar primeiro) / curl-imp se WAF

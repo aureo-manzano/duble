@@ -1,0 +1,45 @@
+{
+  "agent": "coder",
+  "task": "Magic link auth: users/login_tokens/auth_sessions, POST /api/auth/magic-link, lib/mailer.ts (Resend), GET /api/auth/verify, getDemoWorkspace por sessão, POST /api/auth/logout, página /entrar",
+  "status": "done",
+  "confidence": 0.9,
+  "claims": [
+    {"claim": "lib/auth-schema.sql aditivo idempotente: users, login_tokens, auth_sessions, sem RLS", "source": "file:/Users/aureomanzano/Documents/duble/lib/auth-schema.sql", "exit_code": 0},
+    {"claim": "POST /api/auth/magic-link: valida formato, lowercase, token 32 bytes (sha256 guardado), expira 15min, link via NEXT_PUBLIC_APP_URL, sempre 200 {ok:true}, rate limit 5/h por e-mail", "source": "file:/Users/aureomanzano/Documents/duble/app/api/auth/magic-link/route.ts", "exit_code": 0},
+    {"claim": "lib/mailer.ts: Resend via fetch com EMAIL_FROM padrão 'Orkestrion <noreply@orkestrion.com>'; sem chave em produção erro 'E-mail não configurado.' (rota devolve 503); fora de produção loga link no console", "source": "file:/Users/aureomanzano/Documents/duble/lib/mailer.ts", "exit_code": 0},
+    {"claim": "GET /api/auth/verify: consome token (used_at), cria user+workspace (name 'Workspace <email>', slug derivado único, plan free, credits 2) + membership owner, sessão 30d, cookie ws httpOnly/secure prod/sameSite lax/path /, redirect /estudio; inválido → /entrar?erro=link", "source": "file:/Users/aureomanzano/Documents/duble/app/api/auth/verify/route.ts", "exit_code": 0},
+    {"claim": "Núcleo testável sem Next em lib/auth-core.ts (consumeToken + sha), usado pela rota verify e pelo script de teste", "source": "file:/Users/aureomanzano/Documents/duble/lib/auth-core.ts", "exit_code": 0},
+    {"claim": "lib/auth.ts getDemoWorkspace lê cookie, resolve auth_sessions→users.workspace_id com saldo real; sem sessão devolve ws_demo e getWs lança 'Não autenticado' em produção (401 em /api/me, /api/analyze, /api/exports); lib/auth-sign.ts intacto — cookie continua assinado via signWs", "source": "file:/Users/aureomanzano/Documents/duble/lib/auth.ts", "exit_code": 0},
+    {"claim": "POST /api/auth/logout apaga auth_sessions e limpa cookie", "source": "file:/Users/aureomanzano/Documents/duble/app/api/auth/logout/route.ts", "exit_code": 0},
+    {"claim": "app/entrar/page.tsx novo: form de e-mail → /api/auth/magic-link → 'Verifique seu e-mail.'; erro ?erro=link ('Link inválido ou expirado.'); não havia página /entrar antes", "source": "file:/Users/aureomanzano/Documents/duble/app/entrar/page.tsx", "exit_code": 0},
+    {"claim": "scripts/test-auth.ts aplica auth-schema.sql no cluster 5544 e prova (a) 2º uso falha, (b) expirado falha, (c) cookie resolve workspace; 11/11 PASS", "source": "cmd:pnpm exec tsx scripts/test-auth.ts", "exit_code": 0},
+    {"claim": "npx tsc --noEmit exit 0", "source": "cmd:npx tsc --noEmit", "exit_code": 0},
+    {"claim": "pnpm build exit 0 (rota /entrar aparece no output do build)", "source": "cmd:pnpm build", "exit_code": 0},
+    {"claim": "lib/schema.sql, app/api/checkout/route.ts, scripts/seed.ts, webhooks/*, Sidebar.tsx, Footer.tsx não alterados nesta tarefa", "source": "cmd:git status --short", "exit_code": 0}
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/lib/auth-schema.sql",
+    "/Users/aureomanzano/Documents/duble/lib/auth-core.ts",
+    "/Users/aureomanzano/Documents/duble/lib/mailer.ts",
+    "/Users/aureomanzano/Documents/duble/lib/auth.ts",
+    "/Users/aureomanzano/Documents/duble/lib/workspace.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/auth/magic-link/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/auth/verify/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/auth/logout/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/me/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/analyze/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/exports/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/entrar/page.tsx",
+    "/Users/aureomanzano/Documents/duble/scripts/test-auth.ts"
+  ],
+  "commands_run": [
+    {"cmd": "npx tsc --noEmit", "exit_code": 0},
+    {"cmd": "pnpm exec tsx scripts/test-auth.ts", "exit_code": 0},
+    {"cmd": "pnpm build", "exit_code": 0}
+  ],
+  "open_issues": [
+    "Envio real Resend não testado (RESEND_API_KEY ausente em .env.local); só o caminho de console/erro foi exercitado.",
+    "Rotas que NÃO usam getWs (checkout, scripts/generate, videos) resolvem o cookie direto via resolveWsId: com cookie de sessão (hex 64 chars, não uuid) caem no workspace demo. Checkout está gated off, mas ao reabrir compras é preciso resolver sessão→workspace_id nelas.",
+    "Rate limit de 5/h conta linhas de login_tokens dos últimos 60 min; tokens já usados contam (limita pedidos, não usos)."
+  ]
+}

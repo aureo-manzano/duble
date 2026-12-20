@@ -8,7 +8,7 @@ import { Pool } from "pg";
 const root = path.resolve(import.meta.dirname, "..");
 for (const line of readFileSync(path.join(root, ".env.local"), "utf8").split("\n")) {
   const m = line.match(/^([A-Z_]+)=(.*)$/);
-  if (m && !(m[1] in process.env)) process.env[m[1]] = m[2];
+  if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
 }
 
 const WS_ID = "00000000-0000-4000-8000-000000000001";

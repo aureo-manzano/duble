@@ -35,6 +35,7 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    return NextResponse.json({ error: msg }, { status: 500 });
+    const status = msg === "Não autenticado" ? 401 : 500;
+    return NextResponse.json({ error: msg }, { status });
   }
 }

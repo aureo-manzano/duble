@@ -1,0 +1,13 @@
+# adcreative
+- base: https://www.adcreative.ai
+- title: AI Ad Creative Generator for High-Converting Ads | AdCreative.ai
+- html_bytes: 1381781
+- next_rsc: False
+- chunk_count: 0
+- chunks: []
+- video_mp4_urls_in_html: 4
+- template_word_count: 30
+- api_hints: []
+- waf_hints: []
+- receita: HTML estático ou JS-only; inspecionar chunks/API
+- bypass: html (tentar primeiro) / curl-imp se WAF

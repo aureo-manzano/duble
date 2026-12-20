@@ -1,0 +1,13 @@
+# makeugc
+- base: https://www.makeugc.ai
+- title: AI Video Ad Generator, UGC Ads, Product Videos &amp; AI Video | MakeUGC
+- html_bytes: 182885
+- next_rsc: False
+- chunk_count: 0
+- chunks: []
+- video_mp4_urls_in_html: 15
+- template_word_count: 8
+- api_hints: []
+- waf_hints: []
+- receita: HTML estático ou JS-only; inspecionar chunks/API
+- bypass: html (tentar primeiro) / curl-imp se WAF

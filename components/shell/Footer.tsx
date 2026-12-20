@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 type Coluna = { titulo: string; links: string[] };
 
 const COLUNAS: Coluna[] = [
@@ -31,9 +29,9 @@ export default function Footer() {
             <ul className="space-y-2">
               {c.links.map((l) => (
                 <li key={l}>
-                  <Link href="#" className="text-sm text-muted hover:text-text">
+                  <span aria-disabled="true" className="text-sm text-muted/60" title="Em breve">
                     {l}
-                  </Link>
+                  </span>
                 </li>
               ))}
             </ul>

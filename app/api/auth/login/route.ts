@@ -30,12 +30,14 @@ export async function POST(req: Request) {
     const { rows } = await query<{ id: string; slug: string; plan: string; credits_balance: number }>(
       `select id, slug, plan, credits_balance from workspaces where id = $1`,
       [wsId],
+      wsId,
     );
     let ws = rows[0];
     if (!ws) {
       const { rows: ins } = await query<{ id: string; slug: string; plan: string; credits_balance: number }>(
         `insert into workspaces (name, slug, plan, credits_balance) values ($1, $2, 'free', 2) returning id, slug, plan, credits_balance`,
         [`Workspace ${workspace}`, workspace],
+        wsId,
       );
       ws = ins[0];
     }

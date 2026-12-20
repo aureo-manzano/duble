@@ -13,6 +13,8 @@ const PACKS = [
   { nome: "Agência", credits: 300, preco: "R$ 2.997" },
 ];
 
+const CHECKOUT_ATIVO = process.env.NEXT_PUBLIC_CHECKOUT_ENABLED === "1";
+
 export default function CobrancaPage() {
   const [saldo, setSaldo] = useState<number | null>(null);
   const [plano, setPlano] = useState("free");
@@ -45,6 +47,11 @@ export default function CobrancaPage() {
     <div className="flex-1 overflow-y-auto p-4 lg:p-8 space-y-8">
       <h1 className="font-display font-medium text-[34px] md:text-[52px] leading-[1.1] tracking-tight">Cobrança</h1>
       <p className="text-sm text-muted -mt-6">{COPY.plansIntro}</p>
+      {!CHECKOUT_ATIVO && (
+        <p className="rounded-md border border-line bg-surface-2 px-4 py-3 text-sm text-text">
+          Compras de créditos em breve. Estamos finalizando a conta por usuário.
+        </p>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div className="rounded-xl border border-line p-6 bg-surface">
           <div className="text-xs text-muted uppercase tracking-wider">Plano</div>
@@ -66,13 +73,13 @@ export default function CobrancaPage() {
             <div className="font-display font-semibold text-lg">{p.nome}</div>
             <div className="mt-1 text-text font-mono text-lg">{p.preco}</div>
             <div className="mt-2 text-xs text-muted">{p.credits} créditos</div>
-            <button disabled={loading !== null} onClick={() => comprar(p.credits)} className="mt-4 w-full btn-accent py-2 rounded-md text-sm font-medium disabled:opacity-50">
+            <button disabled={loading !== null || !CHECKOUT_ATIVO} onClick={() => comprar(p.credits)} className="mt-4 w-full btn-accent py-2 rounded-md text-sm font-medium disabled:opacity-50">
               {loading === p.credits ? "Abrindo..." : "Comprar"}
             </button>
           </div>
         ))}
       </div>
-      <p className="text-xs text-muted">Pagamento por Stripe. Sem chave configurada, o checkout fica indisponível até o dono colar as envs.</p>
+      <p className="text-xs text-muted">Pagamento por Stripe. Cartão, Pix e boleto.</p>
     </div>
   );
 }

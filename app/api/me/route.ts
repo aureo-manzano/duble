@@ -9,6 +9,7 @@ export async function GET() {
     return NextResponse.json({ ok: true, workspace: ws });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    return NextResponse.json({ ok: false, error: msg }, { status: 200 });
+    const status = msg === "Não autenticado" ? 401 : 200;
+    return NextResponse.json({ ok: false, error: msg }, { status });
   }
 }

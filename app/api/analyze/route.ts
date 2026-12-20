@@ -54,6 +54,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ...out, ws: ws.workspace_id, ...(idemKey ? { idempotency_key: idemKey } : {}) });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    return NextResponse.json({ error: msg }, { status: 502 });
+    const status = msg === "Não autenticado" ? 401 : 502;
+    return NextResponse.json({ error: msg }, { status });
   }
 }

@@ -1,0 +1,13 @@
+# ugcads
+- base: https://www.ugcads.ai
+- title: Home - UGC Ads AI- Video Ads
+- html_bytes: 250208
+- next_rsc: False
+- chunk_count: 0
+- chunks: []
+- video_mp4_urls_in_html: 0
+- template_word_count: 5
+- api_hints: ["https://fonts.googleapis.com/css?family=Roboto:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic%7CRoboto+Slab:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic%7CMontserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic%7CPoppins:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&#038;display=swap&#038;ver=7.1.5'", 'https://api.w.org/', 'https://ugcads.ai/wp-content/plugins/wp-consent-api/assets/js/wp-consent-api.js?ver=1.0.71797727335']
+- waf_hints: []
+- receita: HTML estático ou JS-only; inspecionar chunks/API
+- bypass: html (tentar primeiro) / curl-imp se WAF
