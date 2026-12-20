@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# db.sh — aplica o schema do Dublê no cluster local (porta 5544).
+# db.sh — aplica o schema do Orkestrion no cluster local (porta 5544).
 # reset = drop schema public + recria + aplica schema; apply = só aplica.
 set -euo pipefail
 

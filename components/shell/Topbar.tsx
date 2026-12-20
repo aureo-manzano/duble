@@ -10,7 +10,7 @@ export default function Topbar() {
         aria-label="Abrir menu"
         className="rounded-lg p-2 text-text hover:bg-surface-2 lg:hidden"
         onClick={() =>
-          window.dispatchEvent(new CustomEvent("duble:toggle-sidebar"))
+          window.dispatchEvent(new CustomEvent("orkestrion:toggle-sidebar"))
         }
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

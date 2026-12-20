@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verificação end-to-end do Dublê. Exit 0 = tudo verde.
+# Verificação end-to-end do Orkestrion. Exit 0 = tudo verde.
 set -u
 cd "$(dirname "$0")/.."
 PORT=3100
@@ -8,15 +8,15 @@ fail=0
 say(){ printf '%s\n' "$*"; }
 
 say "== build =="
-if pnpm build >/tmp/duble_build.log 2>&1; then say "build OK"; else say "BUILD FALHOU"; tail -40 /tmp/duble_build.log; exit 1; fi
+if pnpm build >/tmp/orkestrion_build.log 2>&1; then say "build OK"; else say "BUILD FALHOU"; tail -40 /tmp/orkestrion_build.log; exit 1; fi
 
 say "== start =="
-PORT=$PORT pnpm start >/tmp/duble_start.log 2>&1 &
+PORT=$PORT pnpm start >/tmp/orkestrion_start.log 2>&1 &
 SRV=$!
 trap 'kill $SRV 2>/dev/null' EXIT
 for i in $(seq 1 40); do curl -fsS "$BASE/" >/dev/null 2>&1 && break; sleep 1; done
 
-check(){ code=$(curl -s -o /tmp/duble_body -w '%{http_code}' "$1"); if [ "$code" = "200" ]; then say "OK  $1"; else say "FAIL $1 -> $code"; fail=1; fi; }
+check(){ code=$(curl -s -o /tmp/orkestrion_body -w '%{http_code}' "$1"); if [ "$code" = "200" ]; then say "OK  $1"; else say "FAIL $1 -> $code"; fail=1; fi; }
 
 say "== rotas =="
 for r in / /estudio /fila /biblioteca /templates /atores /swipe /cobranca /config /plugin; do check "$BASE$r"; done

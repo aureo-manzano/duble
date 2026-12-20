@@ -2,7 +2,7 @@ const PASSOS = [
   {
     titulo: "Abra Claude ou ChatGPT",
     texto:
-      "Funciona nos dois. O dublê instala como servidor MCP, então a IA cria os anúncios por você, direto na conversa.",
+      "Funciona nos dois. O Orkestrion instala como servidor MCP, então a IA cria os anúncios por você, direto na conversa.",
   },
   {
     titulo: "Adicione o servidor MCP",
@@ -17,7 +17,7 @@ const PASSOS = [
   {
     titulo: "Gere e publique",
     texto:
-      "Confirme o roteiro, escolha o ator e o formato, e o dublê produz seu vídeo na fila — em até minutos.",
+      "Confirme o roteiro, escolha o ator e o formato, e o Orkestrion produz seu vídeo na fila — em até minutos.",
   },
 ];
 
@@ -28,7 +28,7 @@ export default function PluginPage() {
         Plugin para Claude e ChatGPT
       </h1>
       <p className="mt-2 max-w-[640px] text-sm text-muted">
-        Instale o dublê como servidor MCP e crie anúncios vencedores sem sair da
+        Instale o Orkestrion como servidor MCP e crie anúncios vencedores sem sair da
         conversa. A IA acessa os templates, os atores e a fila de geração por conta própria.
       </p>
 
@@ -38,8 +38,8 @@ export default function PluginPage() {
         <pre className="overflow-x-auto text-sm leading-relaxed text-text">
           <code>{`{
   "mcpServers": {
-    "duble": {
-      "url": "https://app.duble.ai/mcp"
+    "orkestrion": {
+      "url": "https://app.orkestrion.com/mcp"
     }
   }
 }`}</code>

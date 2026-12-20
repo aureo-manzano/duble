@@ -7,7 +7,7 @@ import { renderVideo, type Aspect } from '../lib/render';
 const exec = promisify(execFile);
 
 async function main(): Promise<void> {
-  const img = '/tmp/duble_demo_actor.jpg';
+  const img = '/tmp/orkestrion_demo_actor.jpg';
   await exec('curl', ['-fsSL', '-o', img, 'https://i.pravatar.cc/1000?img=47'], {
     maxBuffer: 1024 * 1024,
   });
@@ -26,10 +26,10 @@ async function main(): Promise<void> {
       template: { id: 'demo', duracao_s: 15 },
       cta: 'clique no link',
       outDir: '/tmp',
-      id: `duble_demo_${aspect.replace(':', 'x')}`,
-      watermark: '@duble',
+      id: `orkestrion_demo_${aspect.replace(':', 'x')}`,
+      watermark: '@orkestrion',
       aspect,
-      brollImgUrl: '/tmp/duble_demo_actor.jpg',
+      brollImgUrl: '/tmp/orkestrion_demo_actor.jpg',
     });
 
     const size = statSync(result.path).size;

@@ -54,3 +54,7 @@ Decisões: 2026-12-19 (S9b) · correção do bug de categoria em lib/sync/normal
 S9 julgado ok (test-engineer, 2026-12-19)
 
 | 10 | Deploy produção (merge main, push, launchd) + verificação ao vivo | feito | merge commit 18de090 (--no-ff feat/sync-arcads, sem conflito); push origin main 3e686c8..18de090 exit 0; launchd: `launchctl list | grep com.duble.sync` → `-  0  com.duble.sync` (bootstrap gui/501 ok, sem kickstart); live: https://duble-nu.vercel.app/ → 200, /templates → 200, slug `sidewalk-try-on` no HTML → 1 (deploy novo no ar no poll 3, ~90s); mp4 novo /videos/49c490a8-4ab5-41e1-935d-8569ee828333.mp4 → 200. report-15.json |
+
+## Rebrand Dublê → Orkestrion (branch feat/rebrand-orkestrion)
+
+Nota (2026-12-19, coder): rename completo da marca Dublê/Duble → Orkestrion no código/UI/docs correntes (branch feat/rebrand-orkestrion a partir da main). Trocados: nome do produto nas páginas (app/plugin), eventos de sidebar (duble:toggle-sidebar → orkestrion:toggle-sidebar), pool global (dublePool → orkestrionPool), endpoint MCP exibido (app.duble.ai/mcp → app.orkestrion.com/mcp), watermark @duble → @orkestrion, package.json name → orkestrion, comentários/marca em lib, scripts e docs (decisions.md, ADR 0001 — sem mudar datas nem sentido histórico). Não tocado: paths (Documents/duble), role do banco duble_user, db duble, docs/recon/FIDELIDADE.md (recon histórico do site original), .refs, report.json raiz, scripts/pipeline-demo.ts, tsconfig.tsbuildinfo.
