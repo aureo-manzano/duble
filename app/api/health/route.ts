@@ -1,13 +1,13 @@
 export const runtime = "nodejs";
 
 import { NextResponse } from "next/server";
-import { env } from "@/lib/config";
+import { env, hasPix } from "@/lib/config";
 
 export async function GET() {
   const checks = {
     database: Boolean(process.env.DATABASE_URL),
     stripe: Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET),
-    pix: Boolean(process.env.PIX_PSP_KEY && process.env.PIX_WEBHOOK_SECRET),
+    pix: hasPix(),
     elevenlabs: Boolean(process.env.ELEVENLABS_API_KEY),
     lipsync: Boolean(process.env.SYNC_API_KEY || process.env.HEDRA_API_KEY),
     blob: Boolean(process.env.BLOB_READ_WRITE_TOKEN),

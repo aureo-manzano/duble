@@ -21,7 +21,11 @@ export async function GET(req: Request) {
   if (cloudReady) {
     return NextResponse.json({ ok: true, mode: "cloud", message: "motor cloud configurado; pipeline assíncrono ativo" });
   }
-  // Sem motor cloud: marca queued antigos como failed explicando a causa (não cobra, não engana)
+  // Modo worker: o Mac (scripts/worker.ts) é o executor — não marcar queued como failed.
+  if (process.env.PIPELINE_MODE === "worker") {
+    return NextResponse.json({ ok: true, mode: "worker", message: "worker do Mac executa a fila" });
+  }
+  // Sem motor cloud e sem worker: marca queued antigos como failed explicando a causa (não cobra, não engana)
   const { rowCount } = await query<{ id: string }>(
     `update videos set status='failed', error_code='CLOUD_NOT_CONFIGURED',
        error_detail='Motor de vídeo na nuvem não configurado (faltam ELEVENLABS_API_KEY/SYNC_API_KEY).',

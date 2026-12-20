@@ -8,12 +8,7 @@ import { verifyWs, WS_COOKIE } from "@/lib/auth-sign";
 import { env } from "@/lib/config";
 import { resolveWsId } from "@/lib/resolveWs";
 
-const PACKS: Record<number, { amountCents: number; name: string }> = {
-  10: { amountCents: 19700, name: "Starter 10 créditos" },
-  30: { amountCents: 49700, name: "Pro 30 créditos" },
-  100: { amountCents: 129700, name: "Scale 100 créditos" },
-  300: { amountCents: 299700, name: "Agência 300 créditos" },
-};
+import { PACKS } from "@/lib/packs";
 
 export async function POST(req: Request) {
   try {

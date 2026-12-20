@@ -34,8 +34,11 @@ export const env = {
   STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY ?? "",
   STRIPE_PUBLISHABLE_KEY: process.env.STRIPE_PUBLISHABLE_KEY ?? "",
   STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET ?? "",
-  PIX_PSP_KEY: process.env.PIX_PSP_KEY ?? "", // chave do PSP brasileiro (OpenPix/NOWPayments/etc)
-  PIX_WEBHOOK_SECRET: process.env.PIX_WEBHOOK_SECRET ?? "",
+  // PIX OpenPix/Woovi (OAuth2 client_credentials)
+  OPENPIX_CLIENT_ID: process.env.OPENPIX_CLIENT_ID ?? "",
+  OPENPIX_CLIENT_SECRET: process.env.OPENPIX_CLIENT_SECRET ?? "",
+  OPENPIX_WEBHOOK_SECRET: process.env.OPENPIX_WEBHOOK_SECRET ?? "",
+  OPENPIX_APP_BASE_URL: process.env.OPENPIX_APP_BASE_URL ?? "https://api.openpix.com.br",
 
   // Auth
   AUTH_PROVIDER: process.env.AUTH_PROVIDER ?? "cookie", // cookie | clerk | supabase
@@ -43,10 +46,18 @@ export const env = {
 
   // App
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+
+  // Modo do pipeline: '' (default) = in-process (POST /api/videos roda runPipeline direto);
+  // 'worker' = produção: vídeo fica 'queued' e o worker do Mac (scripts/worker.ts) executa.
+  PIPELINE_MODE: process.env.PIPELINE_MODE ?? "",
 };
 
 export function hasStripe(): boolean {
   return Boolean(env.STRIPE_SECRET_KEY);
+}
+
+export function hasPix(): boolean {
+  return Boolean(env.OPENPIX_CLIENT_ID && env.OPENPIX_CLIENT_SECRET);
 }
 
 export function hasSync(): boolean {

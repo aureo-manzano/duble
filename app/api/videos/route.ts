@@ -74,7 +74,9 @@ export async function POST(req: Request) {
          values ($1, $2, $3, 'queued', 0, $4, $5)`,
         [videoId, wsId, scriptId, fmt, duracao],
       );
-      runPipeline(videoId).catch(() => {});
+      // PIPELINE_MODE=worker (produção): não roda o pipeline aqui (sem say/ffmpeg/Ollama na Vercel);
+      // o vídeo fica 'queued' e o worker do Mac (scripts/worker.ts) pega.
+      if (process.env.PIPELINE_MODE !== "worker") runPipeline(videoId).catch(() => {});
       ids.push(videoId);
     }
     return NextResponse.json({ ids, ...(idemKey ? { idempotency_key: idemKey } : {}) });

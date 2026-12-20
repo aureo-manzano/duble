@@ -1,0 +1,39 @@
+{
+  "agent": "coder",
+  "task": "Pix OpenPix: lib/pix.ts (OAuth client_credentials + criarCobrancaPix), rota /api/pix/charge, webhook OpenPix, config hasPix, health, extração de PACKS para lib/packs.ts",
+  "status": "done",
+  "confidence": 0.85,
+  "claims": [
+    {"claim": "lib/pix.ts existe com obterTokenPix (OAuth client_credentials com cache até expirar), criarCobrancaPix (POST /api/v1/charge, correlationID uuid, value centavos, comment 'Orkestrion <credits> creditos', retorna {paymentLinkURL, qrCodeImage, correlationID, brCode}), validarCredenciaisPix e comentarioPix, copiando o padrão de orkestrion-app/lib/billing/pix-oauth.ts + pix.ts", "source": "file:/Users/aureomanzano/Documents/duble/lib/pix.ts", "exit_code": 0},
+    {"claim": "app/api/pix/charge/route.ts cria cobrança, valida pack via PACKS de lib/packs.ts, registra intent em events (name='pix:<correlationID>' com props.correlationID/credits) e retorna {paymentLinkURL, qrCodeImage, correlationID}; 503 sem credenciais, 401 sem sessão em produção (mesmo padrão de /api/analyze)", "source": "file:/Users/aureomanzano/Documents/duble/app/api/pix/charge/route.ts", "exit_code": 0},
+    {"claim": "webhook reescrito para formato OpenPix {event, data{charge{correlationID,status,value}}}, valida x-webhook-signature (HMAC sha256 hex) contra OPENPIX_WEBHOOK_SECRET, credita em COMPLETED/PAID via lookup do correlationID em events, idempotente por insert on conflict como o webhook stripe", "source": "file:/Users/aureomanzano/Documents/duble/app/api/webhooks/pix/route.ts", "exit_code": 0},
+    {"claim": "lib/config.ts tem OPENPIX_CLIENT_ID/OPENPIX_CLIENT_SECRET/OPENPIX_WEBHOOK_SECRET/OPENPIX_APP_BASE_URL (default https://api.openpix.com.br) e hasPix(); health usa hasPix()", "source": "file:/Users/aureomanzano/Documents/duble/lib/config.ts", "exit_code": 0},
+    {"claim": "PACKS extraída para lib/packs.ts; checkout importa sem mudar comportamento", "source": "cmd:grep -n \"PACKS\" app/api/checkout/route.ts lib/packs.ts", "exit_code": 0},
+    {"claim": "npx tsc --noEmit passa com 0 erros", "source": "cmd:npx tsc --noEmit", "exit_code": 0},
+    {"claim": "pnpm build passa", "source": "cmd:pnpm build", "exit_code": 0},
+    {"claim": "scripts/test-pix.ts valida rejeição de credenciais inválidas, throw 'Pix não configurado.' e rota 503 sem credenciais; PASS", "source": "cmd:pnpm exec tsx scripts/test-pix.ts", "exit_code": 0}
+  ],
+  "files_changed": [
+    "/Users/aureomanzano/Documents/duble/lib/pix.ts",
+    "/Users/aureomanzano/Documents/duble/lib/packs.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/pix/charge/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/webhooks/pix/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/checkout/route.ts",
+    "/Users/aureomanzano/Documents/duble/app/api/health/route.ts",
+    "/Users/aureomanzano/Documents/duble/lib/config.ts",
+    "/Users/aureomanzano/Documents/duble/lib/config.env.example",
+    "/Users/aureomanzano/Documents/duble/scripts/test-pix.ts"
+  ],
+  "commands_run": [
+    {"cmd": "npx tsc --noEmit", "exit_code": 0},
+    {"cmd": "pnpm build", "exit_code": 0},
+    {"cmd": "pnpm exec tsx scripts/test-pix.ts", "exit_code": 0},
+    {"cmd": "grep -n \"PACKS\" app/api/checkout/route.ts lib/packs.ts", "exit_code": 0}
+  ],
+  "open_issues": [
+    "Envio real do PIX não testado (sem credenciais do dono): OAuth/charge só exercitados em formato, não contra api.openpix.com.br.",
+    "Assinatura do webhook OpenPix: brief pediu HMAC contra OPENPIX_WEBHOOK_SECRET (padrão atual do repo); orkestrion-app usa RSA-SHA256 com chaves públicas do endpoint /api/v1/webhook/public-keys. Se o painel da Woovi enviar RSA, trocar a validação (padrão pronto em orkestrion-app/lib/billing/openpix.ts).",
+    "body do webhook lido como {data:{charge}} conforme o brief; orkestrion-app lê charge no topo ({charge}). Ambos os formatos tolerados seria trivial, mas o brief fixou data.charge.",
+    "Nota do tree: lib/worker-core.ts e package.json (@vercel/blob) estavam alterados por outro coder antes desta tarefa; tsc/build cobrem o estado atual do tree."
+  ]
+}

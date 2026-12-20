@@ -11,10 +11,13 @@
     "db:reset": "bash scripts/db.sh reset",
     "seed": "tsx scripts/seed.ts",
     "test:rls": "tsx scripts/test-rls.ts",
+    "test:worker": "tsx scripts/test-worker.ts",
+    "worker": "tsx scripts/worker.ts",
     "sync:all": "tsx scripts/sync-all.ts",
     "sync:arcads": "tsx scripts/sync-all.ts --only arcads"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.0",
     "clsx": "^2.1.1",
     "nanoid": "^6.0.2",
     "next": "15",
