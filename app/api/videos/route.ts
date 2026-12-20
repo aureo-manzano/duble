@@ -4,6 +4,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 import { cookies } from "next/headers";
+import { verifyWs, WS_COOKIE } from "@/lib/auth-sign";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { query } from "@/lib/db";
@@ -15,7 +16,7 @@ import { SYSTEM_SCRIPT } from "@/lib/prompts";
 
 async function wsCookie(): Promise<string> {
   const jar = await cookies();
-  return jar.get("ws")?.value || "ws_demo";
+  return verifyWs(jar.get(WS_COOKIE)?.value) || "ws_demo";
 }
 
 export async function GET() {

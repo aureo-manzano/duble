@@ -3,6 +3,7 @@ export const runtime = "nodejs";
 export const maxDuration = 15;
 
 import { cookies } from "next/headers";
+import { verifyWs, WS_COOKIE } from "@/lib/auth-sign";
 import { NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { resolveWsId } from "@/lib/resolveWs";
@@ -13,7 +14,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   try {
     const { id } = await params;
     const jar = await cookies();
-    const ws = jar.get("ws")?.value || "ws_demo";
+    const ws = verifyWs(jar.get(WS_COOKIE)?.value) || "ws_demo";
     const wsIdRes = await resolveWsId(ws);
     const { rows } = await query<{ status: string }>(`select status from videos where id = $1`, [id]);
     if (rows.length === 0) return NextResponse.json({ error: "não encontrado" }, { status: 404 });

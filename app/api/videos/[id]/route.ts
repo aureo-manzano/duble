@@ -3,6 +3,7 @@ export const runtime = "nodejs";
 export const maxDuration = 15;
 
 import { cookies } from "next/headers";
+import { verifyWs, WS_COOKIE } from "@/lib/auth-sign";
 import { NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { resolveWsId } from "@/lib/resolveWs";
@@ -11,7 +12,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   try {
     const { id } = await params;
     const jar = await cookies();
-    const ws = jar.get("ws")?.value || "ws_demo";
+    const ws = verifyWs(jar.get(WS_COOKIE)?.value) || "ws_demo";
     const wsId = await resolveWsId(ws);
     const { rows } = await query<{
       id: string; status: string; progress: number; output_url: string | null;

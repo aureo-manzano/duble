@@ -3,6 +3,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 import { cookies } from "next/headers";
+import { verifyWs, WS_COOKIE } from "@/lib/auth-sign";
 import { NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { resolveWsId } from "@/lib/resolveWs";
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
     // Idempotency-Key: aceita e ecoa; sem store de resultado (single-process local).
     const idemKey = req.headers.get("idempotency-key");
     const jar = await cookies();
-    const w = jar.get("ws")?.value || "ws_demo";
+    const w = verifyWs(jar.get(WS_COOKIE)?.value) || "ws_demo";
     const wsId = await resolveWsId(w);
     const body = await req.json();
     const { productId, framework, actorId, n = 5 } = body as {

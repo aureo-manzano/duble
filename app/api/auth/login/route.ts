@@ -9,6 +9,7 @@ import { NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { resolveWsId } from "@/lib/resolveWs";
 import { env } from "@/lib/config";
+import { signWs, WS_COOKIE } from "@/lib/auth-sign";
 
 export async function POST(req: Request) {
   try {
@@ -45,9 +46,9 @@ export async function POST(req: Request) {
       [ws.id, "auth:login", JSON.stringify({ workspace: workspace ?? "ws_demo" })],
     ).catch(() => {});
 
-    // Cookie 'ws' com o uuid: getDemoWorkspace/resolveWsId leem exatamente isso.
+    // Cookie 'ws' com o uuid (assinado quando AUTH_SECRET existe).
     const jar = await cookies();
-    jar.set("ws", ws.id, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30 });
+    jar.set(WS_COOKIE, signWs(ws.id), { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30, secure: process.env.NODE_ENV === "production" });
 
     return NextResponse.json({
       ok: true,
