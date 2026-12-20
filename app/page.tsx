@@ -1,4 +1,4 @@
-// Home pública do Dublê
+// Home pública do Orkestrion
 import Link from "next/link";
 import { TEMPLATES } from "@/lib/templates-data";
 
@@ -9,7 +9,7 @@ export default function Home() {
     <div className="min-h-screen bg-bg text-text selection:bg-accent/30">
       <nav className="fixed top-0 left-0 w-full border-b border-line bg-bg/80 backdrop-blur z-40">
         <div className="max-w-1240 mx-auto px-4 h-12 flex items-center justify-between">
-          <div className="font-display font-semibold tracking-tighter text-lg">Dublê</div>
+          <div className="font-display font-semibold tracking-tighter text-lg">Orkestrion</div>
           <div className="flex items-center gap-3">
             <a href="/cobranca" className="text-muted text-sm hover:text-text">Entrar</a>
             <a href="/cobranca" className="btn-accent px-3 py-1.5 rounded-md text-sm font-medium">Começar grátis</a>
@@ -86,7 +86,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-line bg-surface py-10 max-w-1240 mx-auto px-4">
-        <p className="text-xs text-muted text-center">Dublê — criativos UGC em pt-BR. Todos os direitos reservados.</p>
+        <p className="text-xs text-muted text-center">Orkestrion — criativos UGC em pt-BR. Todos os direitos reservados.</p>
       </footer>
 
       <script id="analyze-script" dangerouslySetInnerHTML={{ __html: `

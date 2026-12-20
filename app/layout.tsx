@@ -5,7 +5,7 @@ import Footer from "@/components/shell/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Dublê — anúncios vencedores com IA",
+  title: "Orkestrion — atores de IA para os seus anúncios",
   description: "Crie e escale anúncios vencedores com IA, em português.",
 };
 

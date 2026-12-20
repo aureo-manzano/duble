@@ -41,7 +41,7 @@ export default function Footer() {
         ))}
       </div>
       <p className="mx-auto mt-10 max-w-6xl border-t border-line pt-6 text-sm text-muted">
-        © 2026 Dublê. Feito no Brasil.
+        © 2026 Orkestrion. Feito no Brasil.
       </p>
     </footer>
   );

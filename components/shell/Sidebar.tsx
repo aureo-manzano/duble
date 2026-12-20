@@ -50,7 +50,7 @@ const MODELOS = ["Seedance 2.5", "Sora", "Veo 3", "Kling", "Nano Banana", "Eleve
 function Logo() {
   return (
     <Link href="/" className="flex items-center gap-1 px-5 py-5">
-      <span className="serif text-2xl font-bold text-text">Dublê</span>
+      <span className="serif text-2xl font-bold text-text">Orkestrion</span>
       <span className="text-2xl font-bold text-accent">.</span>
     </Link>
   );
